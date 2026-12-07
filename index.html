@@ -3,308 +3,416 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALZA Monte Carmelo</title>
-<meta name="claude:search" content="Web de un estudio de entrenamiento en Madrid con entrenamiento personal de 50 minutos, fuerza en grupos de hasta 8 personas, Pilates y nutrición. Incluye horario semanal y un área personal de demostración donde un socio reserva clases y sesiones y un administrador gestiona la agenda, la asistencia y los socios. Diseño en azul cobalto y blanco con cordilleras ilustradas, estilo web de gimnasio boutique.">
+<title>FORJA Monte Carmelo</title>
+<meta name="claude:search" content="Web de un estudio de entrenamiento en Madrid con entrenamiento personal de 50 minutos, fuerza en grupos de hasta 8 personas, Pilates y nutrición. Tiene un mapa topográfico animado que reacciona al ratón, tarjetas que se apilan al hacer scroll, horario con plazas en directo y un área personal tipo app donde un socio reserva y un administrador gestiona agenda, asistencia y socios. Estética oscura y editorial, como la web de un gimnasio boutique.">
 <meta name="robots" content="noindex">
-<meta name="description" content="ALZA, estudio de entrenamiento en Monte Carmelo (Madrid): entrenamiento personal, fuerza en grupo reducido, Pilates y nutrición.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232340E8'/%3E%3Cpath d='M10 40 24 9 38 40' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M9 30h30' stroke='white' stroke-width='2.4'/%3E%3Crect x='7' y='25' width='4' height='10' rx='1' fill='%23FF9F7A'/%3E%3Crect x='37' y='25' width='4' height='10' rx='1' fill='%23FF9F7A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0c10">
+<meta name="description" content="FORJA, estudio de entrenamiento en Monte Carmelo (Madrid): entrenamiento personal, fuerza en grupo reducido, Pilates y nutrición.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b0c10'/%3E%3Cpath d='M15 8v32' stroke='%23efece6' stroke-width='6'/%3E%3Cpath d='M15 11h22M15 25h15' stroke='%23efece6' stroke-width='3'/%3E%3Crect x='34' y='5' width='5' height='12' rx='1.4' fill='%23FF9F7A'/%3E%3Crect x='27' y='19.5' width='5' height='11' rx='1.4' fill='%23FF9F7A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a boutique studio's site, confident and calm, with a working booking area
-   IDEA a trail map of the sierra seen from Monte Carmelo: contour lines, summits, one barbell as the summit bar
-   PICTURE full-bleed cobalt band of layered ridges with topographic lines and a low peach sun; logo A = peak + barbell
-   COLOUR cobalt #2340E8 dominant field, white / ink, peach #FF9F7A accent for Pilates and what matters
-   TYPE Archivo expanded 800 for display + Inter for text
-   LAYOUT laptop: title in the band's upper left, next-class card lower right; phone: title, ridges, card stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0e14);--ink:light-dark(#12141a,#f1f2f6);--mut:light-dark(#585e6e,#a3a9b9);--line:light-dark(#e2e5ee,#252a37);--card:light-dark(#f4f6fc,#141823);--cob:#2340E8;--cobd:#1630c4;--cobt:light-dark(#e9edff,#18204a);--pea:#FF9F7A;--peat:light-dark(#fff0ea,#3a2219);--ok:light-dark(#127a48,#5fd39a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE occasion: a boutique strength studio at night, editorial, confident, quiet luxury with heat
+   IDEA a forge at the foot of the sierra: a living topographic map of the hills north of Madrid, glowing like hot metal from below
+   PICTURE full-screen animated contour map (canvas) that rises under the cursor, ember glow, giant FORJA wordmark standing on it
+   COLOUR fixed night palette: graphite #0b0c10, chalk #efece6, cobalt #3D5BFF for strength, ember peach #FF9F7A for Pilates and calls to action
+   TYPE Archivo expanded 800-900 for display, Inter for text
+   LAYOUT laptop: floating pill nav, headline top-left, glass card right, wordmark across the bottom; phone: headline, card, wordmark stacked */
+:root{color-scheme:dark;--bg:#0b0c10;--bg2:#121319;--bg3:#1a1c24;--ink:#efece6;--mut:#9c9ca6;--line:#262833;--cob:#3D5BFF;--pea:#FF9F7A;--ok:#6fe0a6;--glass:rgba(22,24,32,.62)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.4vw,48px);font-weight:800}
-h3{font-size:21px;font-weight:750}
+html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:125%;letter-spacing:-.025em;line-height:1.02;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5.4vw,68px);font-weight:850}
+h3{font-size:22px;font-weight:750;font-stretch:115%}
 p{margin:0}
 a{color:inherit}
 button,input,select{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--pea);outline-offset:2px}
-.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{font-size:18px;color:var(--mut);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-weight:600;text-decoration:none;white-space:nowrap}
-.btn.pri{background:var(--cob);border-color:var(--cob);color:#fff}
-.btn.pri:hover{background:var(--cobd)}
-.btn.wh{background:#fff;border-color:#fff;color:#12141a}
-.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:24px;letter-spacing:.02em}
-.logo svg{width:34px;height:34px}
-/* header */
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
-.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-.nav nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mut)}
-.nav nav a:hover{color:var(--ink)}
-@media(max-width:880px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+:focus-visible{outline:2px solid var(--pea);outline-offset:3px}
+.band{padding-block:clamp(64px,9vw,140px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mut);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid rgba(239,236,230,.28);background:transparent;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.pea{background:var(--pea);border-color:var(--pea);color:#1a0e08}
+.btn.pea:hover{background:#ffb497}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:#0b0c10}
+.btn.sm{min-height:42px;padding:0 16px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:22px;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+.eb{display:inline-flex;align-items:center;gap:10px;color:var(--mut);font-size:15px;font-weight:500;margin-bottom:22px}
+.eb::before{content:"";width:28px;height:1px;background:var(--pea)}
+/* nav */
+.navw{position:fixed;top:14px;left:0;right:0;z-index:40;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.nav{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:7px 7px 7px 18px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.08);max-width:100%}
+.nav nav{display:flex;gap:2px;margin:0 10px}
+.nav nav a{text-decoration:none;font-size:15px;color:#c9c8cf;padding:9px 13px;border-radius:999px;white-space:nowrap}
+.nav nav a:hover{background:rgba(255,255,255,.07);color:var(--ink)}
+@media(max-width:900px){.nav nav{display:none}.nav{width:100%;justify-content:space-between}}
 /* hero */
-.hero{position:relative;background:var(--cob);color:#fff;overflow:hidden;min-height:min(86svh,780px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(24px,4vw,48px)}
-.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;max-width:1240px;width:100%;margin:0 auto}
-.hero h1{font-size:clamp(44px,7.4vw,96px);font-weight:850;max-width:11ch}
-.hero .sub{margin-top:18px;font-size:clamp(17px,1.6vw,20px);max-width:44ch;color:#dfe4ff}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .ctas .btn:not(.wh){color:#fff}
-.nextc{justify-self:end;align-self:end;background:#fff;color:#12141a;border-radius:20px;padding:18px 20px;width:min(360px,100%);box-shadow:0 18px 40px -18px rgba(5,10,60,.6)}
-.nextc small{color:#5a6070;font-size:13px}
-.nextc .t{font-family:Archivo;font-stretch:118%;font-weight:800;font-size:22px;margin:4px 0 10px}
-.hero .bot{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.hero .facts{display:flex;gap:28px;flex-wrap:wrap;color:#dfe4ff;font-size:15px}
-.hero .facts b{display:block;font-family:Archivo;font-stretch:118%;font-size:28px;color:#fff}
-@media(max-width:600px){.hero .facts{display:none}.hero{min-height:auto}.hero .ctas{margin-bottom:300px}}
-.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:dr 2.6s ease-out forwards}
-@keyframes dr{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
-/* offers */
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
-.off{border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
-.off.f{background:var(--cob);color:#fff}
-.off.p{background:var(--peat)}
-.off .ic{width:64px;height:64px}
-.off .meta{display:flex;gap:8px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:600;background:color-mix(in srgb,currentColor 12%,transparent);white-space:nowrap}
-.off ul{margin:0;padding-left:18px;color:inherit;opacity:.9}
-.off .pr{margin-top:auto;font-family:Archivo;font-stretch:118%;font-weight:800;font-size:22px}
-.off .pr small{font-family:Inter;font-weight:500;font-size:14px;opacity:.8}
-.nutri{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;border:1.5px solid var(--line);border-radius:24px;padding:22px 26px}
-@media(max-width:900px){.offers{grid-template-columns:minmax(0,1fr)}.nutri{grid-template-columns:minmax(0,1fr)}}
-.note{font-size:13px;color:var(--mut);margin-top:14px}
+.hero{position:relative;min-height:max(100svh,720px);display:grid;grid-template-rows:1fr auto;overflow:hidden;isolation:isolate}
+#topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 50% 100%,rgba(255,120,70,.32),transparent 70%),radial-gradient(45% 40% at 85% 20%,rgba(61,91,255,.22),transparent 70%),linear-gradient(to bottom,rgba(11,12,16,.25),transparent 35%)}
+.hin{padding:clamp(120px,16vh,180px) max(5vw,16px) 0;max-width:1280px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(42px,6.2vw,88px);font-weight:850}
+.hero h1 em{font-style:normal;color:var(--pea)}
+.hero .sub{margin-top:22px;max-width:46ch;color:#c9c8cf;font-size:clamp(17px,1.4vw,19px)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.gl{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09);border-radius:24px}
+.nextc{justify-self:end;width:min(380px,100%);padding:22px}
+.nextc small{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;animation:pu 2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(111,224,166,.6)}70%,100%{box-shadow:0 0 0 9px rgba(111,224,166,0)}}
+.nextc .t{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:22px;margin:8px 0 14px;line-height:1.15}
+.word{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:clamp(76px,20.5vw,330px);line-height:.78;letter-spacing:-.04em;text-align:center;margin:40px auto -0.07em;color:var(--ink);user-select:none;white-space:nowrap;background:linear-gradient(to bottom,#efece6 45%,#ffb497);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(max-width:820px){.hin{grid-template-columns:minmax(0,1fr)}.nextc{justify-self:stretch;width:100%}}
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg)}
+.mq div{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-family:Archivo;font-stretch:125%;font-weight:800;font-size:clamp(22px,3vw,36px);padding-right:44px;white-space:nowrap;display:inline-flex;align-items:center;gap:44px}
+.mq span i{width:12px;height:12px;border-radius:50%;background:var(--pea);display:inline-block}
+.mq span:nth-child(even) i{background:var(--cob)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* disciplines */
+.shead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:56px}
+@media(max-width:820px){.shead{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;gap:22px}
+.dc{position:sticky;top:calc(96px + var(--i)*22px);min-height:min(76vh,620px);border-radius:36px;padding:clamp(26px,4vw,60px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;overflow:hidden;box-shadow:0 -20px 60px -30px rgba(0,0,0,.8)}
+.dc .no{font-size:15px;font-weight:600;opacity:.75}
+.dc h3{font-size:clamp(32px,4.2vw,58px);font-weight:850;font-stretch:125%;margin:14px 0 18px}
+.dc p.x{font-size:18px;max-width:46ch;opacity:.9}
+.dc ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.dc li{display:flex;gap:12px;align-items:center;font-weight:500}
+.dc li::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:currentColor;opacity:.55}
+.dc .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.dc .vis{height:100%;min-height:300px;display:grid;place-items:center}
+.dc .vis svg{width:100%;max-width:440px;height:auto;overflow:visible}
+.c1{background:#16181f;color:var(--ink);border:1px solid var(--line)}
+.c2{background:var(--cob);color:#fff}
+.c3{background:var(--pea);color:#1a0e08}
+.c4{background:var(--ink);color:#0b0c10}
+@media(max-width:820px){.dc{position:relative;top:0;grid-template-columns:minmax(0,1fr);min-height:0}.dc .vis{min-height:220px;order:-1}}
+.lift{animation:lift 3.2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes lift{0%,100%{transform:translateY(70px)}45%,60%{transform:translateY(-40px)}}
+.breathe{transform-origin:220px 200px;animation:br 6s ease-in-out infinite}
+.breathe.b2{animation-delay:-2s}.breathe.b3{animation-delay:-4s}
+@keyframes br{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.04);opacity:1}}
+.dial{stroke-dasharray:0 1000;animation:dial 5s ease-in-out infinite}
+@keyframes dial{0%{stroke-dasharray:0 1000}60%,100%{stroke-dasharray:785 1000}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums div{padding:34px 20px 10px 0;border-right:1px solid var(--line)}
+.nums div+div{padding-left:24px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font-family:Archivo;font-stretch:125%;font-weight:850;font-size:clamp(48px,6vw,88px);line-height:1;letter-spacing:-.03em}
+.nums b small{font-size:.42em;color:var(--pea);margin-left:4px}
+.nums span{color:var(--mut);display:block;margin-top:10px;max-width:22ch}
+@media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(2){border-right:0}.nums div:nth-child(3){padding-left:0}}
+/* route */
+.route{background:var(--bg2);border-radius:40px;margin-inline:max(2vw,8px)}
+.fig{position:relative;height:clamp(200px,26vw,320px);margin-top:48px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.stops h3{margin-bottom:10px}
+.stops p{color:var(--mut)}
+.stops .k{font-size:14px;color:var(--pea);font-weight:600;margin-bottom:8px;display:block}
+@media(max-width:760px){.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.stops{grid-template-columns:minmax(0,1fr)}}
 /* schedule */
-.sched{background:var(--card)}
-.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
-.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-top:26px;scroll-snap-type:x mandatory}
-.day{flex:none;scroll-snap-align:start;min-width:74px;min-height:64px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:6px 10px;line-height:1.15}
-.day b{font-family:Archivo;font-stretch:118%;font-size:20px}
+.sbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;min-width:68px;min-height:68px;border-radius:20px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;padding:8px 10px;line-height:1.1;transition:.2s}
+.day b{font-family:Archivo;font-stretch:115%;font-size:22px;font-weight:800}
 .day span{font-size:13px;color:var(--mut)}
-.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.day[aria-pressed=true] span{color:inherit;opacity:.75}
-.filt{display:flex;gap:8px;flex-wrap:wrap}
-.filt button{min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px;font-weight:500}
-.filt button[aria-pressed=true]{border-color:var(--ink)}
-.slots{margin-top:14px;display:grid;gap:10px}
-.slot{display:grid;grid-template-columns:96px minmax(0,1fr) auto auto;gap:18px;align-items:center;background:var(--bg);border-radius:18px;padding:14px 18px;border:1px solid var(--line)}
-.slot .h{font-family:Archivo;font-stretch:118%;font-weight:800;font-size:28px;white-space:nowrap}
-.slot .h small{display:block;font-family:Inter;font-weight:500;font-size:13px;color:var(--mut)}
-.slot .n{font-weight:650}
-.slot .d{font-size:14px;color:var(--mut)}
-.slot.past{opacity:.5}
-.slot.off2{opacity:.6}
-.slot.off2 .n{text-decoration:line-through}
-.dots{display:flex;gap:4px;flex-wrap:wrap;max-width:120px}
-.dots i{width:11px;height:11px;border-radius:50%;background:var(--cur,var(--cob))}
-.dots i.e{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
-.dots+small{display:block;font-size:13px;color:var(--mut);margin-top:4px;white-space:nowrap}
-.tp-pilates{--cur:var(--pea)}
-.tag{width:10px;height:10px;border-radius:3px;display:inline-block;background:var(--cur,var(--cob));margin-right:8px}
-.empty{padding:30px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:18px}
-@media(max-width:640px){.slot{grid-template-columns:auto minmax(0,1fr);gap:8px 14px}.slot .cap{grid-column:2}.slot .act{grid-column:1/-1}.slot .act .btn{width:100%}.slot .h{font-size:24px}}
-/* method */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--ink)}
-.step{padding:22px 22px 0 0}
-.step svg{width:100%;height:96px;display:block;margin-bottom:14px}
-.step p{color:var(--mut);margin-top:8px}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.day:hover{border-color:#444757}
+.day[aria-pressed=true]{background:var(--ink);color:#0b0c10;border-color:var(--ink)}
+.day[aria-pressed=true] span{color:#55555e}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;background:none;border-radius:999px;padding:0 16px;font-size:15px;font-weight:500;color:var(--mut);display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--bg3);color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--cob));display:inline-block;flex:none}
+.t-pilates{--c:var(--pea)}.t-personal{--c:var(--ink)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 200px auto;gap:22px;align-items:center;padding:18px 22px;border-radius:22px;background:var(--bg2);border:1px solid transparent;transition:border-color .2s}
+.row:hover{border-color:var(--line)}
+.row .h{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:30px;white-space:nowrap;line-height:1}
+.row .h small{display:block;font-family:Inter;font-weight:500;font-size:13px;color:var(--mut);margin-top:6px}
+.row .n{font-weight:650;font-size:17px;display:flex;align-items:center;gap:10px}
+.row .s{font-size:14px;color:var(--mut);margin-top:2px}
+.row.past{opacity:.38}
+.row.can .n{text-decoration:line-through}
+.cap{display:grid;gap:7px}
+.segs{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.segs i{height:8px;border-radius:9px;background:#2a2c37}
+.segs i.f{background:var(--c,var(--cob))}
+.cap small{font-size:13px;color:var(--mut);white-space:nowrap}
+.cap small b{color:var(--ink);font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:22px}
+@media(max-width:760px){.row{grid-template-columns:auto minmax(0,1fr);gap:12px 16px;padding:16px}.row .cap{grid-column:1/-1}.row .act{grid-column:1/-1}.row .act .btn{width:100%}.row .h{font-size:24px}}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
 /* coach */
-.coach{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
-.port{aspect-ratio:4/5;border-radius:28px;background:var(--cob);overflow:hidden;position:relative}
+.coach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.port{aspect-ratio:4/5;border-radius:36px;overflow:hidden;position:relative;background:var(--cob)}
 .port svg{position:absolute;inset:0;width:100%;height:100%}
-.creds{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
-.creds li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);font-weight:550}
-.creds li svg{flex:none;width:28px;height:28px}
-@media(max-width:820px){.coach{grid-template-columns:minmax(0,1fr)}.port{aspect-ratio:16/10}}
-/* place + faq */
-.place{background:var(--ink);color:var(--bg)}
-.place .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.place .map{aspect-ratio:16/11;border-radius:24px;overflow:hidden;background:#16192a}
-.place .map svg{width:100%;height:100%;display:block}
-.place .lead{color:inherit;opacity:.75}
-.hours{margin-top:22px;display:grid;grid-template-columns:auto auto;gap:6px 28px;width:max-content;max-width:100%}
-.hours span:nth-child(odd){opacity:.7}
-@media(max-width:820px){.place .grid{grid-template-columns:minmax(0,1fr)}}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{cursor:pointer;font-weight:650;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font-family:Archivo;font-size:24px;line-height:1;color:var(--cob)}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:var(--mut);max-width:70ch}
-.cta{background:var(--cob);color:#fff;text-align:left}
-.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.cta h2{max-width:16ch}
-footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
-footer .logo{color:var(--ink);font-size:20px}
-/* area */
-#area{min-height:100svh;background:var(--card)}
-.ahead{background:var(--cob);color:#fff;padding:22px max(5vw,16px)}
-.ahead .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.ahead .logo{color:#fff}
-.ahead .r{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
-.ahead .btn{color:#fff}
-.ahead .btn.wh{color:#12141a}
-.demo{background:var(--peat);color:var(--ink);font-size:14px;padding:10px max(5vw,16px);text-align:center}
-.abody{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.login{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.login .box{background:var(--bg);border-radius:24px;padding:28px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.login .box svg{width:56px;height:56px}
-.login .box p{color:var(--mut)}
-.login .box .btn{margin-top:auto;align-self:start}
-@media(max-width:700px){.login{grid-template-columns:minmax(0,1fr)}}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
-.kpi{background:var(--bg);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
-.kpi b{display:block;font-family:Archivo;font-stretch:118%;font-weight:800;font-size:clamp(26px,3vw,34px);white-space:nowrap}
-.kpi span{font-size:14px;color:var(--mut)}
-.kpi .bar{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}
-.kpi .bar i{display:block;height:100%;background:var(--cob);border-radius:9px}
-.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
-.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;background:none;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--cob)}
-.panel{background:var(--bg);border-radius:22px;padding:clamp(16px,2.4vw,26px);border:1px solid var(--line)}
-.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-.roster{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
-.roster label{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--card);font-size:15px;min-height:44px}
-.roster input{width:20px;height:20px;accent-color:var(--cob)}
-.aslot{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
-.aslot .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.aslot .row .grow{flex:1;min-width:160px}
-.form{display:grid;gap:12px}
-.form label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.form input,.form select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
-.pgrid button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-family:Archivo;font-stretch:118%;font-weight:750;font-size:18px}
-.pgrid button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pgrid button[disabled]{text-decoration:line-through;opacity:.4;cursor:not-allowed}
+.port .tag2{position:absolute;left:18px;bottom:18px;right:18px;padding:14px 16px;font-size:14px;color:#dfe3ff}
+.creds{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.creds li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px;font-weight:550}
+.creds li span{font-family:Archivo;font-stretch:115%;font-weight:800;color:var(--pea);font-size:15px}
+.creds li small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+@media(max-width:820px){.coach{grid-template-columns:minmax(0,1fr)}.port{aspect-ratio:5/4}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan{border-radius:30px;padding:30px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.plan.hl{background:linear-gradient(160deg,#4a66ff,#2235c4);border-color:transparent;color:#fff}
+.plan .pr{font-family:Archivo;font-stretch:125%;font-weight:850;font-size:52px;line-height:1;letter-spacing:-.03em}
+.plan .pr small{font-family:Inter;font-weight:500;font-size:15px;letter-spacing:0;opacity:.75}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;opacity:.92}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--pea);font-weight:700}
+.plan .btn{margin-top:auto}
+.plan .bd{align-self:start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+/* place */
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.map{aspect-ratio:16/12;border-radius:36px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.map svg{width:100%;height:100%;display:block}
+.hours{margin-top:30px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hours span:last-child{font-weight:600;white-space:nowrap}
+@media(max-width:820px){.place{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:19px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding-bottom:24px;max-width:62ch}
+/* final */
+.final{position:relative;overflow:hidden;border-radius:40px;margin:0 max(2vw,8px);background:var(--pea);color:#1a0e08;text-align:center}
+.final h2{font-size:clamp(44px,8vw,120px);max-width:12ch;margin:0 auto}
+.final p{margin:22px auto 32px;max-width:44ch;font-size:18px}
+.final svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+.final .wrap{position:relative}
+footer{padding:70px max(5vw,16px) 30px;color:var(--mut);font-size:15px}
+footer .g{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:30px}
+footer h4{color:var(--ink);font-size:15px;margin:0 0 12px}
+footer .g a:not(.logo){text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:var(--ink)}
+footer .big{font-family:Archivo;font-stretch:125%;font-weight:900;font-size:clamp(64px,19vw,300px);line-height:.8;letter-spacing:-.04em;color:#17181f;text-align:center;margin-top:50px;user-select:none;white-space:nowrap}
+@media(max-width:760px){footer .g{grid-template-columns:repeat(2,minmax(0,1fr))}footer .g>div:first-child{grid-column:1/-1}}
+@supports(animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}@keyframes rv{from{opacity:.15;transform:translateY(46px)}}}
+/* ===== área ===== */
+#area{min-height:100svh;background:var(--bg)}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100svh}
+.side{position:sticky;top:0;height:100svh;padding:24px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;background:var(--bg2)}
+.me{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--bg3)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Archivo;font-weight:800;font-stretch:115%;flex:none;background:var(--pea);color:#1a0e08}
+.av.c{background:var(--cob);color:#fff}
+.me small{display:block;color:var(--mut);font-size:13px}
+.snav{display:grid;gap:4px}
+.snav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:14px;border:0;background:none;color:var(--mut);font-weight:550;text-align:left;white-space:nowrap}
+.snav button svg{width:20px;height:20px;flex:none}
+.snav button:hover{background:var(--bg3);color:var(--ink)}
+.snav button[aria-current=true]{background:var(--ink);color:#0b0c10}
+.sfoot{margin-top:auto;display:grid;gap:8px}
+.sfoot .demo{font-size:13px;color:var(--mut);padding:12px;border-radius:14px;border:1px dashed var(--line)}
+.amain{padding:clamp(22px,3.4vw,48px);max-width:1200px;width:100%}
+.atop{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.atop h1{font-size:clamp(32px,4vw,52px);font-weight:850}
+.atop p{color:var(--mut);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+@media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.4vw,28px)}
+.panel h3{font-size:18px;margin-bottom:14px}
+.hcard{border-radius:28px;padding:28px;background:linear-gradient(150deg,#4a66ff,#1f30b8);color:#fff;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column}
+.hcard svg.bg{position:absolute;right:-60px;top:-60px;width:340px;height:340px;opacity:.3}
+.hcard .k{font-size:14px;opacity:.85}
+.hcard .t{font-family:Archivo;font-stretch:118%;font-weight:850;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:12px 0 6px;max-width:16ch;position:relative}
+.hcard .cd{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-top:20px;position:relative}
+.hcard .cd b{font-family:Archivo;font-stretch:115%;font-size:22px}
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ring{display:grid;justify-items:center;gap:8px;text-align:center}
+.ring svg{width:116px;height:116px}
+.ring span{color:var(--mut);font-size:14px}
+.kpi b{display:block;font-family:Archivo;font-stretch:118%;font-weight:850;font-size:clamp(30px,3vw,42px);line-height:1;white-space:nowrap}
+.kpi span{display:block;color:var(--mut);font-size:14px;margin-top:8px}
+.tr{height:6px;border-radius:9px;background:#2a2c37;margin-top:14px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--pea)}
+.bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;height:180px;margin-top:8px}
+.bars div{display:grid;grid-template-rows:auto 1fr auto;height:100%;gap:6px;text-align:center}
+.bars .v{font-size:13px;color:var(--mut);white-space:nowrap}
+.bars .bw{display:flex;align-items:flex-end}
+.bars .b{width:100%;border-radius:10px 10px 4px 4px;background:var(--cob);min-height:4px}
+.bars .b.now{background:var(--pea)}
+.bars .l{font-size:13px;color:var(--mut)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:6px}
+.pgrid button{min-height:58px;border-radius:16px;border:1px solid var(--line);background:var(--bg3);font-family:Archivo;font-stretch:115%;font-weight:750;font-size:19px}
+.pgrid button[aria-pressed=true]{background:var(--pea);color:#1a0e08;border-color:var(--pea)}
+.pgrid button[disabled]{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:7px;font-size:14px;font-weight:600;color:#c9c8cf}
+.form input,.form select{min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg3);padding:0 14px}
+.aslot{border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-bottom:10px;background:var(--bg2)}
+.aslot .top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.aslot .grow{flex:1;min-width:170px}
+.roster{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.roster label{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--bg3);font-size:15px;min-height:44px;cursor:pointer}
+.roster input{width:20px;height:20px;accent-color:var(--pea)}
+.list{display:grid;gap:8px}
+.li{display:flex;gap:16px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);flex-wrap:wrap}
+.li .grow{flex:1;min-width:150px}
+.tm{font-family:Archivo;font-stretch:115%;font-weight:800;font-size:22px;white-space:nowrap}
+.badge{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(111,224,166,.14);color:var(--ok);white-space:nowrap}
+.badge.r{background:rgba(255,120,100,.14);color:#ff9b8a}
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:12px 10px;border-bottom:1px solid var(--line)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mine{display:grid;gap:10px}
-.mine .it{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);flex-wrap:wrap}
-.mine .it .grow{flex:1;min-width:150px}
-.bono{background:var(--cob);color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
-.bono .ring{display:flex;gap:6px;flex-wrap:wrap}
-.bono .ring i{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.95)}
-.bono .ring i.u{background:rgba(255,255,255,.22)}
-.bono .ring.p i{background:var(--pea)}
-.bono .ring.p i.u{background:rgba(255,255,255,.22)}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:550;transition:.25s;z-index:50;max-width:calc(100% - 32px)}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:14px 10px;border-bottom:1px solid var(--line)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.login{min-height:100svh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;background:radial-gradient(50% 40% at 50% 100%,rgba(255,120,70,.25),transparent 70%),radial-gradient(40% 40% at 80% 10%,rgba(61,91,255,.2),transparent 70%)}
+.login .box{width:min(880px,100%);position:relative}
+.login .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+.opt{text-align:left;border-radius:28px;padding:28px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:12px;min-height:250px;transition:transform .25s,border-color .25s}
+.opt:hover{transform:translateY(-4px);border-color:#4a4d5d}
+.opt p{color:var(--mut)}
+.opt .go{margin-top:auto;display:flex;align-items:center;gap:10px;font-weight:600}
+.opt .go svg{width:18px;height:18px}
+@media(max-width:700px){.login .opts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side .logo span,.me,.sfoot .demo,.snav button span,.sfoot #bReset{display:none}.snav{display:flex}.snav button{min-height:44px;padding:0 12px}.sfoot{margin:0 0 0 auto;display:flex}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#0b0c10;padding:14px 20px;border-radius:16px;font-weight:600;transition:.3s;z-index:95;max-width:calc(100% - 32px);box-shadow:0 20px 50px -10px rgba(0,0,0,.7);display:flex;gap:10px;align-items:center;pointer-events:none}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pea);flex:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="lg" viewBox="0 0 48 48"><path d="M9 41 24 7 39 41" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter"/><path d="M5 30h38" stroke="currentColor" stroke-width="2.6"/><rect x="6" y="24" width="4.6" height="12" rx="1.2" fill="#FF9F7A"/><rect x="37.4" y="24" width="4.6" height="12" rx="1.2" fill="#FF9F7A"/></symbol>
+  <symbol id="lg" viewBox="0 0 48 48"><path d="M14 5v38" stroke="currentColor" stroke-width="6.5"/><path d="M14 9h26M14 24h18" stroke="currentColor" stroke-width="3"/><rect x="36" y="2.5" width="5.5" height="13" rx="1.5" fill="#FF9F7A"/><rect x="28.5" y="18" width="5.5" height="12" rx="1.5" fill="#FF9F7A"/></symbol>
+  <symbol id="ar" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div id="site">
-<header class="top"><div class="nav">
-  <a class="logo" href="#inicio" aria-label="ALZA, inicio"><svg><use href="#lg"/></svg>ALZA</a>
-  <nav aria-label="Secciones"><a href="#entrenar">Entrenar</a><a href="#horario">Horario</a><a href="#metodo">Método</a><a href="#juanjo">Juanjo</a><a href="#estudio">El estudio</a><a href="#dudas">Dudas</a></nav>
-  <a class="btn pri sm" href="#mi-area">Mi área</a>
-</div></header>
+<div class="navw"><div class="nav">
+  <a class="logo" href="#inicio" aria-label="FORJA, inicio"><svg><use href="#lg"/></svg>FORJA</a>
+  <nav aria-label="Secciones"><a href="#entrenar">Entrenar</a><a href="#metodo">Método</a><a href="#horario">Horario</a><a href="#juanjo">Juanjo</a><a href="#tarifas">Tarifas</a><a href="#estudio">Estudio</a></nav>
+  <a class="btn pea sm" href="#mi-area">Mi área</a>
+</div></div>
 
 <main>
 <section class="hero" id="inicio">
-  <svg class="sc" id="ridges" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <div class="in">
-    <h1>Fuerza para subir cualquier monte.</h1>
-    <p class="sub">Estudio de entrenamiento en Monte Carmelo, Madrid. Sesiones personales, fuerza en grupos de ocho como mucho, Pilates y nutrición, todo bajo el mismo plan.</p>
-    <div class="ctas"><a class="btn wh" href="#mi-area">Reserva tu clase</a><a class="btn" href="#entrenar">Ver entrenamientos</a></div>
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="hin">
+    <div>
+      <p class="eb">Estudio de entrenamiento · Monte Carmelo, Madrid</p>
+      <h1>La fuerza no se encuentra. <em>Se forja.</em></h1>
+      <p class="sub">Entrenamiento personal, fuerza en grupos de ocho como mucho, Pilates y nutrición. Un solo plan y un entrenador que te conoce por tu nombre.</p>
+      <div class="ctas"><a class="btn pea" href="#mi-area">Reserva tu clase <svg class="ar"><use href="#ar"/></svg></a><a class="btn" href="#entrenar">Descubre FORJA</a></div>
+    </div>
+    <div class="nextc gl" id="nextc"></div>
   </div>
-  <div></div>
-  <div class="in bot">
-    <div class="facts"><span><b>50′</b>por sesión personal</span><span><b>8</b>personas como máximo</span><span><b>1</b>plan con nutrición</span></div>
-    <div class="nextc" id="nextc"></div>
-  </div>
+  <div class="word" aria-hidden="true">FORJA</div>
 </section>
 
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
 <section class="band" id="entrenar"><div class="wrap">
-  <h2>Tres formas de entrenar</h2>
-  <p class="lead" style="margin-top:14px">Empiezas con una valoración y después eliges el formato. Muchos socios combinan dos: fuerza en grupo entre semana y Pilates para la espalda.</p>
-  <div class="offers">
-    <article class="off">
-      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--cobt)"/><circle cx="25" cy="21" r="6" fill="var(--ink)"/><path d="M25 28v14M25 42l-6 12M25 42l6 12M25 32l12-6" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="43" cy="23" r="5" fill="var(--pea)"/></svg>
-      <h3>Entrenamiento personal</h3>
-      <div class="meta"><span class="chip">50 minutos</span><span class="chip">1 a 1</span></div>
-      <p>Una hora contigo, menos el tiempo que no sirve. Se diseña para tu objetivo: ganar fuerza, perder grasa, volver de una lesión o preparar una carrera.</p>
+  <div class="shead rv"><h2>Cuatro formas de forjarte</h2><p class="lead">Empiezas con una valoración y eliges cómo entrenar. Lo normal es combinar: fuerza en grupo entre semana, Pilates para la espalda y una sesión personal al mes para revisar el plan.</p></div>
+  <div class="cards">
+    <article class="dc c1" style="--i:0">
+      <div><span class="no">Entrenamiento personal</span><h3>50 minutos solo para ti.</h3><p class="x">Una sesión diseñada para tu objetivo: ganar fuerza, perder grasa, volver de una lesión o preparar una carrera. Sin tiempos muertos.</p>
       <ul><li>Valoración de movimiento y composición corporal</li><li>Programa propio que se revisa cada 6 semanas</li><li>Pautas de nutrición incluidas</li></ul>
-      <p class="pr">55 € <small>sesión · bono de 4 por 200 €</small></p>
+      <div class="meta"><span class="pill">50 min</span><span class="pill">1 a 1</span></div></div>
+      <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><circle cx="220" cy="200" r="150" fill="none" stroke="#2a2c37" stroke-width="22"/><circle cx="220" cy="200" r="150" fill="none" stroke="#FF9F7A" stroke-width="22" stroke-linecap="round" class="dial" transform="rotate(-90 220 200)"/><text x="220" y="222" text-anchor="middle" fill="#efece6" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="104">50′</text><text x="220" y="266" text-anchor="middle" fill="#9c9ca6" font-family="Inter" font-size="18">de cada hora, para ti</text></svg></div>
     </article>
-    <article class="off f">
-      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,.14)"/><path d="M10 32h44" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="13" y="20" width="7" height="24" rx="2" fill="#FF9F7A"/><rect x="44" y="20" width="7" height="24" rx="2" fill="#FF9F7A"/><rect x="21" y="24" width="4" height="16" rx="1.5" fill="#fff"/><rect x="39" y="24" width="4" height="16" rx="1.5" fill="#fff"/></svg>
-      <h3>Fuerza en grupo</h3>
-      <div class="meta"><span class="chip">55 minutos</span><span class="chip">Máximo 8 personas</span></div>
-      <p>Barra, mancuernas y kettlebells con la técnica vigilada de cerca. Cada uno lleva sus propias cargas: compartes la energía del grupo, no el peso.</p>
-      <ul><li>Bloques de 6 semanas con progresión</li><li>Tren inferior, empuje y tracción, cuerpo completo</li><li>Apto desde cero</li></ul>
-      <p class="pr">79 € <small>al mes · 2 días por semana</small></p>
+    <article class="dc c2" style="--i:1">
+      <div><span class="no">Fuerza en grupo</span><h3>Ocho personas. Ni una más.</h3><p class="x">Barra, mancuernas y kettlebells con la técnica vigilada en cada serie. Compartes la energía del grupo; cada uno lleva sus propias cargas.</p>
+      <ul><li>Bloques de 6 semanas con progresión</li><li>Tren inferior, empuje y tracción, cuerpo completo</li><li>Desde cero, sin experiencia previa</li></ul>
+      <div class="meta"><span class="pill">55 min</span><span class="pill">Máximo 8</span></div></div>
+      <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><g id="eight"></g><g class="lift"><path d="M40 170h360" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="58" y="110" width="30" height="120" rx="7" fill="#FF9F7A"/><rect x="352" y="110" width="30" height="120" rx="7" fill="#FF9F7A"/><rect x="92" y="128" width="18" height="84" rx="5" fill="#fff"/><rect x="330" y="128" width="18" height="84" rx="5" fill="#fff"/></g></svg></div>
     </article>
-    <article class="off p">
-      <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#FF9F7A" opacity=".35"/><path d="M10 46h44" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="35" r="5" fill="var(--ink)"/><path d="M22 38c8 2 14 0 20-8M42 30l8-8" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg>
-      <h3>Pilates</h3>
-      <div class="meta"><span class="chip">50 minutos</span><span class="chip">Máximo 8 personas</span></div>
-      <p>Control, respiración y un core que sostiene todo lo demás. Clases por niveles, con progresiones para espalda sana y movilidad.</p>
-      <ul><li>Nivel inicial y nivel II</li><li>Espalda sana, core y movilidad</li><li>El complemento natural a la fuerza</li></ul>
-      <p class="pr">85 € <small>al mes · 2 días por semana</small></p>
+    <article class="dc c3" style="--i:2">
+      <div><span class="no">Pilates</span><h3>Control, respiración y un core que lo sostiene todo.</h3><p class="x">Clases por niveles con progresiones para espalda sana y movilidad. El complemento natural a la fuerza.</p>
+      <ul><li>Nivel inicial y nivel II</li><li>Espalda sana, core y movilidad</li><li>Grupos de 8 como máximo</li></ul>
+      <div class="meta"><span class="pill">50 min</span><span class="pill">Máximo 8</span></div></div>
+      <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><circle class="breathe" cx="220" cy="200" r="170" fill="none" stroke="#1a0e08" stroke-width="2" opacity=".5"/><circle class="breathe b2" cx="220" cy="200" r="128" fill="none" stroke="#1a0e08" stroke-width="2"/><circle class="breathe b3" cx="220" cy="200" r="86" fill="#1a0e08" opacity=".9"/><text x="220" y="206" text-anchor="middle" fill="#FF9F7A" font-family="Inter" font-weight="600" font-size="18">inspira · exhala</text></svg></div>
+    </article>
+    <article class="dc c4" style="--i:3">
+      <div><span class="no">Nutrición</span><h3>Lo que comes y lo que levantas, en la misma dirección.</h3><p class="x">Consulta de dietética con el mismo profesional que te entrena, con más de tres años de experiencia como nutricionista. Se parte de lo que ya comes, de tus horarios y de tu objetivo.</p>
+      <ul><li>Valoración y plan adaptado</li><li>Revisiones junto al plan de entrenamiento</li><li>Sin dietas cerradas</li></ul>
+      <div class="meta"><span class="pill">Primera consulta</span></div></div>
+      <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true" id="plate"></svg></div>
     </article>
   </div>
-  <div class="nutri">
-    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--cobt)"/><path d="M32 18c-9-6-20 2-17 14 2 9 10 16 17 16s15-7 17-16c3-12-8-20-17-14z" fill="var(--pea)"/><path d="M32 18c0-5 3-8 8-9" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
-    <div><h3>Nutrición, dentro del plan</h3><p style="color:var(--mut);margin-top:6px">Consulta de dietética con el mismo profesional que te entrena: lo que comes y lo que levantas van en la misma dirección. Valoración, plan y revisiones.</p></div>
-    <p class="pr disp" style="font-weight:800;font-size:22px;white-space:nowrap">60 € <small style="font-family:Inter;font-weight:500;font-size:14px;color:var(--mut)">primera consulta</small></p>
-  </div>
-  <p class="note">Precios de ejemplo para la propuesta: se ajustarán antes de abrir.</p>
 </div></section>
 
-<section class="band sched" id="horario"><div class="wrap">
-  <div class="shead">
-    <div><h2>Horario de la semana</h2><p class="lead" style="margin-top:12px">Plazas en directo. Reserva desde tu área en un toque.</p></div>
-    <div class="filt" id="pfilt"><button data-f="todo" aria-pressed="true">Todo</button><button data-f="fuerza" aria-pressed="false"><span class="tag"></span>Fuerza</button><button data-f="pilates" aria-pressed="false"><span class="tag tp-pilates"></span>Pilates</button></div>
-  </div>
-  <div class="days" id="pdays" role="group" aria-label="Día"></div>
-  <div class="slots" id="pslots"></div>
+<section class="band" style="padding-top:0"><div class="wrap nums rv">
+  <div><b>50<small>min</small></b><span>por sesión personal, sin relleno</span></div>
+  <div><b>8</b><span>personas como máximo en cada clase</span></div>
+  <div><b>3<small>años+</small></b><span>de experiencia como nutricionista</span></div>
+  <div><b>4</b><span>titulaciones en un mismo entrenador</span></div>
+</div></section>
+
+<section class="band route" id="metodo"><div class="wrap">
+  <div class="shead rv"><h2>El método: subir por bloques</h2><p class="lead">La fuerza se forja tramo a tramo. Mirar de dónde partes, trazar el plan, trabajarlo y medir antes del siguiente bloque.</p></div>
+  <div class="fig"><svg id="prof" aria-label="Curva de progreso en cuatro etapas, de la valoración a la revisión"></svg></div>
+  <div class="stops" id="stops"></div>
+</div></section>
+
+<section class="band" id="horario"><div class="wrap">
+  <div class="shead rv"><h2>Esta semana en FORJA</h2><p class="lead">Plazas en directo. Elige día, mira lo que queda libre y reserva desde tu área en un toque.</p></div>
+  <div class="sbar"><div class="days" id="pdays" role="group" aria-label="Día"></div>
+  <div class="seg" id="pfilt"><button data-f="todo" aria-pressed="true">Todo</button><button data-f="fuerza" aria-pressed="false"><i class="dot"></i>Fuerza</button><button data-f="pilates" aria-pressed="false"><i class="dot t-pilates"></i>Pilates</button></div></div>
+  <div class="rows" id="pslots"></div>
   <p class="note">Ocupación simulada para la demostración.</p>
 </div></section>
 
-<section class="band" id="metodo"><div class="wrap">
-  <h2>El método ALZA</h2>
-  <p class="lead" style="margin-top:14px">Como preparar una subida: mirar el terreno, trazar la ruta, caminar y revisar el mapa.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
-
 <section class="band" id="juanjo" style="padding-top:0"><div class="wrap coach">
-  <div class="port"><svg id="portrait" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
-  <div>
-    <h2>Juanjo, fundador y entrenador</h2>
-    <p class="lead" style="margin-top:16px">Ha reunido en un solo sitio todo lo que ha estudiado: la ciencia del ejercicio, el trabajo individual, el control del Pilates y la nutrición. En ALZA no hay monitores de paso: quien te valora es quien te entrena.</p>
+  <div class="port rv"><svg id="portrait" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="tag2 gl">Retrato pendiente de la sesión de fotos</div></div>
+  <div class="rv">
+    <p class="eb">Fundador y entrenador</p>
+    <h2>Juan José González</h2>
+    <p class="lead" style="margin-top:22px">Juanjo ha reunido en un solo sitio todo lo que ha estudiado: la ciencia del ejercicio, el trabajo individual, el control del Pilates y la nutrición. Lleva más de tres años como nutricionista, también en el fútbol. En FORJA quien te valora es quien te entrena.</p>
     <ul class="creds" id="creds"></ul>
   </div>
 </div></section>
 
-<section class="band place" id="estudio"><div class="wrap grid">
-  <div>
-    <h2>En Monte Carmelo, a un paso de casa</h2>
-    <p class="lead" style="margin-top:16px">Un estudio pequeño a propósito: una sala de fuerza con plataformas y una sala de Pilates con luz natural. Entras, entrenas y vuelves a tu día.</p>
-    <div class="hours"><span>Lunes a viernes</span><span>7:00 – 22:00</span><span>Sábados</span><span>9:00 – 14:00</span><span>Domingos</span><span>Cerrado</span></div>
-    <p class="note" style="color:inherit;opacity:.7">Dirección exacta en Monte Carmelo, Madrid: próximamente.</p>
+<section class="band" id="tarifas" style="padding-top:0"><div class="wrap">
+  <div class="shead rv"><h2>Tarifas claras</h2><p class="lead">Sin matrícula ni permanencia. Todas incluyen la valoración inicial y el acceso al área personal para reservar.</p></div>
+  <div class="plans">
+    <div class="plan"><h3>Pilates</h3><p class="pr">85 € <small>al mes</small></p><ul><li>2 clases por semana</li><li>Nivel inicial o nivel II</li><li>Reserva y anulación online</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
+    <div class="plan hl"><span class="bd">El más elegido</span><h3>Fuerza</h3><p class="pr">79 € <small>al mes</small></p><ul><li>2 clases por semana en grupo de 8</li><li>Bloques de 6 semanas con medición</li><li>Pasa a 3 días por 99 €</li></ul><a class="btn ink" href="#mi-area">Empezar</a></div>
+    <div class="plan"><h3>Personal</h3><p class="pr">55 € <small>la sesión</small></p><ul><li>50 minutos, 1 a 1</li><li>Bono de 4 sesiones por 200 €</li><li>Primera consulta de nutrición: 60 €</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
   </div>
-  <div class="map"><svg id="map" viewBox="0 0 640 440" aria-label="Plano esquemático del norte de Madrid con Monte Carmelo marcado"></svg></div>
+  <p class="note">Precios de ejemplo para la propuesta: se ajustarán antes de abrir.</p>
 </div></section>
 
-<section class="band" id="dudas"><div class="wrap" style="max-width:860px">
-  <h2>Dudas frecuentes</h2>
-  <div style="margin-top:20px">
+<section class="band" id="estudio" style="padding-top:0"><div class="wrap place">
+  <div class="rv">
+    <h2>En Monte Carmelo, a un paso de casa</h2>
+    <p class="lead" style="margin-top:20px">Un estudio pequeño a propósito: una sala de fuerza con plataformas y una sala de Pilates con luz natural. Entras, entrenas y vuelves a tu día.</p>
+    <div class="hours"><div><span>Lunes a viernes</span><span>7:00 – 22:00</span></div><div><span>Sábados</span><span>9:00 – 14:00</span></div><div><span>Domingos</span><span>Cerrado</span></div></div>
+    <p class="note">Dirección exacta en Monte Carmelo, Madrid: próximamente.</p>
+  </div>
+  <div class="map rv"><svg id="map" viewBox="0 0 640 480" aria-label="Plano esquemático del norte de Madrid con Monte Carmelo marcado"></svg></div>
+</div></section>
+
+<section class="band" id="dudas" style="padding-top:0"><div class="wrap faq">
+  <div class="rv"><h2>Dudas</h2><p class="lead" style="margin-top:18px">Lo que casi todo el mundo pregunta antes de su primera clase.</p></div>
+  <div>
     <details><summary>Nunca he entrenado fuerza. ¿Puedo empezar en grupo?</summary><p>Sí. La primera semana haces la valoración y aprendes los patrones básicos; con ocho personas como mucho, el entrenador corrige a cada uno en cada serie.</p></details>
     <details><summary>¿Cómo reservo y cómo anulo?</summary><p>Desde tu área personal: eliges día y clase y listo. Puedes anular gratis hasta 4 horas antes; después la sesión se descuenta del bono.</p></details>
     <details><summary>¿Qué pasa si la clase está llena?</summary><p>Te apuntas a la lista de espera y, si alguien anula, la plaza pasa automáticamente al primero de la lista.</p></details>
@@ -313,33 +421,30 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </div></section>
 
-<section class="band cta"><div class="wrap">
-  <h2>Tu primera semana empieza con una valoración.</h2>
-  <a class="btn wh" href="#mi-area">Entrar a mi área</a>
+<section class="band final"><svg class="bg" id="fbg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="wrap">
+  <h2>Empieza a forjarte esta semana.</h2>
+  <p>Valoración, plan y primera clase. Reserva en un minuto desde tu área personal.</p>
+  <a class="btn ink" href="#mi-area">Entrar a mi área <svg class="ar"><use href="#ar"/></svg></a>
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <a class="logo" href="#inicio"><svg><use href="#lg"/></svg>ALZA</a>
-  <span>Estudio de entrenamiento · Monte Carmelo, Madrid</span>
-  <span>Contacto y redes: próximamente</span>
-</div></footer>
+<footer>
+  <div class="g">
+    <div><a class="logo" href="#inicio" style="color:var(--ink)"><svg><use href="#lg"/></svg>FORJA</a><p style="margin-top:14px;max-width:34ch">Estudio de entrenamiento en Monte Carmelo, Madrid. Contacto y redes: próximamente.</p></div>
+    <div><h4>Entrenar</h4><a href="#entrenar">Personal</a><a href="#entrenar">Fuerza en grupo</a><a href="#entrenar">Pilates</a><a href="#entrenar">Nutrición</a></div>
+    <div><h4>Estudio</h4><a href="#metodo">Método</a><a href="#juanjo">Juanjo</a><a href="#tarifas">Tarifas</a><a href="#estudio">Horario y zona</a></div>
+    <div><h4>Socios</h4><a href="#mi-area">Mi área</a><a href="#horario">Horario de clases</a><a href="#dudas">Dudas</a></div>
+  </div>
+  <div class="big" aria-hidden="true">FORJA</div>
+</footer>
 </div>
 
-<section id="area" hidden>
-  <div class="ahead"><div class="wrap">
-    <a class="logo" href="#inicio"><svg><use href="#lg"/></svg>ALZA</a>
-    <span id="who" style="opacity:.85"></span>
-    <div class="r"><button class="btn sm" id="bReset" type="button">Reiniciar demo</button><button class="btn sm" id="bOut" type="button" hidden>Salir</button><a class="btn sm wh" href="#inicio">Volver a la web</a></div>
-  </div></div>
-  <div class="demo">Modo demostración: los datos se guardan solo en este navegador.</div>
-  <div class="abody"><div class="wrap" id="abody"></div></div>
-</section>
-
+<section id="area" hidden></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
+/* ---------- data ---------- */
 const TYPES={fuerza:{n:'Fuerza en grupo',cap:8,dur:55},pilates:{n:'Pilates',cap:8,dur:50},personal:{n:'Sesión personal',cap:1,dur:50}};
 const TITLES={F1:'Fuerza · tren inferior',F2:'Fuerza · empuje y tracción',F3:'Fuerza · cuerpo completo',F4:'Fuerza · iniciación',P1:'Pilates · core y movilidad',P2:'Pilates · espalda sana',P3:'Pilates · nivel II'};
 const A=[['07:00','F3'],['09:30','P2'],['13:30','F1'],['18:00','P1'],['19:00','F2'],['20:00','F1'],['21:00','P3']];
@@ -348,9 +453,7 @@ const WEEK={1:A,2:B,3:A.map(([h,c])=>[h,c==='F1'?'F3':c]),4:B,5:[['07:00','F1'],
 const PH={1:['08:00','11:00','12:00','16:00','17:00'],2:['08:00','11:00','12:00','16:00','17:00'],3:['08:00','11:00','12:00','16:00','17:00'],4:['08:00','11:00','12:00','16:00','17:00'],5:['08:00','11:00','12:00','16:00'],6:['09:00']};
 const NAMES=['Carlos R.','Marta G.','Andrés P.','Elena S.','Javier L.','Paula T.','Sergio F.','Nuria B.','Diego A.','Irene C.','Pablo V.','Carmen D.','Álvaro N.','Sara H.','Rubén O.','Laura M.','Hugo E.','Beatriz Q.'];
 const ME='Lucía M.';
-const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-const DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const ML=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ML=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -360,158 +463,167 @@ const today=new Date();today.setHours(0,0,0,0);
 const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return ds(d)});
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rnd=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
-const KEY='alza_demo_v1';
+const KEY='forja_demo_v1';
 const fresh=()=>({role:null,roster:{},cancel:{},extra:[],att:{},wait:{},bonoG:7,bonoP:3});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-
-function classesOn(date){
-  const dow=pd(date).getDay();
-  const base=(WEEK[dow]||[]).map(([h,c])=>({id:date+'|'+h+'|'+c,date,h,type:c[0]==='F'?'fuerza':'pilates',title:TITLES[c]}));
-  const ex=S.extra.filter(x=>x.date===date);
-  return base.concat(ex).sort((a,b)=>a.h.localeCompare(b.h));
-}
-function roster(c){
-  if(S.roster[c.id])return S.roster[c.id];
-  if(c.extra)return[];
-  const r=rnd(hash(c.id));const cap=TYPES[c.type].cap;
-  const dist=DAYS.indexOf(c.date);const n=Math.min(cap,Math.floor(r()*(cap+1)*(dist<3?1.15:.8))+(dist<2?2:0));
-  const pool=NAMES.slice().sort(()=>r()-.5);return pool.slice(0,Math.max(0,Math.min(cap,n)));
-}
-const setR=(c,list)=>{S.roster[c.id]=list};
-function personal(date){
-  const dow=pd(date).getDay();
-  return (PH[dow]||[]).map(h=>{const id=date+'|'+h+'|personal';const r=rnd(hash(id));const who=S.roster[id]?S.roster[id][0]:(r()<.45?NAMES[Math.floor(r()*NAMES.length)]:null);return{id,date,h,type:'personal',title:'Sesión personal',who:S.roster[id]?S.roster[id][0]||null:who}});
-}
-const isPast=c=>{const[H,M]=c.h.split(':').map(Number);const d=pd(c.date);d.setHours(H,M);return d<new Date()};
+function classesOn(date){const dow=pd(date).getDay();const base=(WEEK[dow]||[]).map(([h,c])=>({id:date+'|'+h+'|'+c,date,h,type:c[0]==='F'?'fuerza':'pilates',title:TITLES[c]}));return base.concat(S.extra.filter(x=>x.date===date)).sort((a,b)=>a.h.localeCompare(b.h))}
+function roster(c){if(S.roster[c.id])return S.roster[c.id];if(c.extra)return[];const r=rnd(hash(c.id));const cap=TYPES[c.type].cap;const dist=DAYS.indexOf(c.date);const n=Math.min(cap,Math.floor(r()*(cap+1)*(dist<3?1.15:.8))+(dist<2?2:0));return NAMES.slice().sort(()=>r()-.5).slice(0,Math.max(0,n))}
+function personal(date){const dow=pd(date).getDay();return(PH[dow]||[]).map(h=>{const id=date+'|'+h+'|personal';const r=rnd(hash(id));const seeded=r()<.45?NAMES[Math.floor(r()*NAMES.length)]:null;return{id,date,h,type:'personal',title:'Sesión personal',who:S.roster[id]?(S.roster[id][0]||null):seeded}})}
+const at=c=>{const[H,M]=c.h.split(':').map(Number);const d=pd(c.date);d.setHours(H,M);return d};
+const isPast=c=>at(c)<new Date();
 const fmtD=s=>{const d=pd(s);return DL[d.getDay()]+' '+d.getDate()+' '+ML[d.getMonth()]};
-const dots=(n,cap,t)=>'<div class="dots tp-'+t+'">'+Array.from({length:cap},(_,i)=>'<i class="'+(i<n?'':'e')+'"></i>').join('')+'</div><small>'+(cap-n>0?(cap-n)+' libre'+(cap-n>1?'s':''):'Completa')+'</small>';
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
-const dayBtns=(sel,cur,attr)=>DAYS.slice(0,7).map(d=>{const x=pd(d);return'<button class="day" type="button" '+attr+'="'+d+'" aria-pressed="'+(d===cur)+'"><span>'+(d===DAYS[0]?'Hoy':DN[x.getDay()])+'</span><b>'+x.getDate()+'</b></button>'}).join('');
+const segs=(n,cap,t)=>'<div class="cap t-'+t+'"><div class="segs" style="--n:'+cap+'">'+Array.from({length:cap},(_,i)=>'<i class="'+(i<n?'f':'')+'"></i>').join('')+'</div><small>'+(cap-n>0?'<b>'+(cap-n)+'</b> plaza'+(cap-n>1?'s':'')+' libre'+(cap-n>1?'s':''):'<b>Completa</b> · lista de espera')+'</small></div>';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+const dayBtns=(cur,attr)=>DAYS.slice(0,7).map(d=>{const x=pd(d);return'<button class="day" type="button" '+attr+'="'+d+'" aria-pressed="'+(d===cur)+'"><span>'+(d===DAYS[0]?'Hoy':DN[x.getDay()])+'</span><b>'+x.getDate()+'</b></button>'}).join('');
+const until=c=>{const m=Math.round((at(c)-new Date())/60000);if(m<60)return'en '+m+' min';const h=Math.floor(m/60);if(h<24)return'en '+h+' h'+(m%60?' '+m%60+' min':'');const dd=Math.round(h/24);return'en '+dd+' día'+(dd>1?'s':'')};
 
-/* ---------- picture: ridges ---------- */
-function drawRidges(){
-  const s=$('#ridges');const W=1440,H=800;const r=rnd(42);let out='<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2340E8"/><stop offset="1" stop-color="#3a58ff"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2A8"/><stop offset="1" stop-color="#FF9F7A"/></linearGradient></defs><rect width="'+W+'" height="'+H+'" fill="url(#sky)"/>';
-  const SX=960,SY=520;
-  out+='<circle cx="'+SX+'" cy="'+(SY+10)+'" r="110" fill="url(#sun)"/>';
-  const cols=['#4b67ff','#3554f3','#2643e2','#1b33c8','#1429a6'];
-  const smooth=p=>{let d='M'+p[0][0]+' '+p[0][1];for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;d+=' Q'+p[k][0].toFixed(0)+' '+p[k][1].toFixed(0)+' '+mx.toFixed(0)+' '+my.toFixed(0)}const l=p[p.length-1];return d+' L'+l[0]+' '+l[1]};
-  cols.forEach((c,i)=>{const base=600+i*48,n=10;const pts=[];for(let k=0;k<=n;k++){const x=k*W/n;let y=base-(k%2?40+r()*(110-i*14):r()*30);pts.push([x,y])}
-    if(i===1){pts[7]=[SX,SY+62];pts[6][1]=base-30;pts[8][1]=base-20}
-    const d=smooth(pts);out+='<path d="'+d+' L'+W+' '+H+' L0 '+H+' Z" fill="'+c+'"/>';
-    if(i<4){for(let t=1;t<=3;t++)out+='<path class="draw" style="animation-delay:'+(i*.25+t*.12)+'s" d="'+smooth(pts.map(([x,y])=>[x,y+t*13]))+'" fill="none" stroke="rgba(255,255,255,'+(.2-i*.035-t*.03).toFixed(2)+')" stroke-width="1.3"/>'}});
-  /* summit barbell on the highest ridge, under the sun */
-  out+='<g transform="translate('+SX+' '+(SY+34)+')"><path d="M-74 0h148" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="-68" y="-24" width="13" height="48" rx="3" fill="#FF9F7A" stroke="#fff" stroke-width="2"/><rect x="55" y="-24" width="13" height="48" rx="3" fill="#FF9F7A" stroke="#fff" stroke-width="2"/><rect x="-53" y="-16" width="7" height="32" rx="2" fill="#fff"/><rect x="46" y="-16" width="7" height="32" rx="2" fill="#fff"/></g>';
-  s.innerHTML=out;
+/* ---------- hero: living topographic map ---------- */
+const cv=$('#topo'),g=cv.getContext('2d');
+const P=new Uint8Array(512);{const r=rnd(1234);const p=Array.from({length:256},(_,i)=>i).sort(()=>r()-.5);for(let i=0;i<512;i++)P[i]=p[i&255]}
+const fade=t=>t*t*(3-2*t);
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,X=xi&255,Y=yi&255;const a=P[P[X]+Y]/255,b=P[P[X+1]+Y]/255,c=P[P[X]+Y+1]/255,d=P[P[X+1]+Y+1]/255;const u=fade(xf),v=fade(yf);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+let W=0,H=0,dpr=1,cell=14,cols=0,rows=0,F=null,mx=0,my=0,tx=0,ty=0,vis=true,last=0;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fit(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;cell=W<700?16:13;cols=Math.ceil(W/cell)+1;rows=Math.ceil(H/cell)+1;F=new Float32Array(cols*rows)}
+function topo(t){
+  if(!F)return;const s=W<700?.0042:.0028;mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*cell,y=j*cell;let v=vn(x*s+t*.018,y*s-t*.011)*.62+vn(x*s*2.1-t*.012,y*s*2.1+5)*.28+vn(x*s*4.3,y*s*4.3+t*.02)*.1;
+    const dx=x-mx,dy=y-my;v+=.32*Math.exp(-(dx*dx+dy*dy)/45000);v+=(y/H)*.08;F[j*cols+i]=v}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  let k=0;for(let L=.18;L<1.2;L+=.045,k++){const idx=k%5===0;g.beginPath();
+    for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){const a=F[j*cols+i],b=F[j*cols+i+1],c=F[(j+1)*cols+i+1],d=F[(j+1)*cols+i];
+      const n=(a>L?8:0)|(b>L?4:0)|(c>L?2:0)|(d>L?1:0);if(n===0||n===15)continue;const x=i*cell,y=j*cell;
+      const tX=x+cell*(L-a)/(b-a),rY=y+cell*(L-b)/(c-b),bX=x+cell*(L-d)/(c-d),lY=y+cell*(L-a)/(d-a);
+      switch(n){case 1:case 14:g.moveTo(x,lY);g.lineTo(bX,y+cell);break;case 2:case 13:g.moveTo(bX,y+cell);g.lineTo(x+cell,rY);break;case 3:case 12:g.moveTo(x,lY);g.lineTo(x+cell,rY);break;case 4:case 11:g.moveTo(tX,y);g.lineTo(x+cell,rY);break;case 5:g.moveTo(x,lY);g.lineTo(tX,y);g.moveTo(bX,y+cell);g.lineTo(x+cell,rY);break;case 6:case 9:g.moveTo(tX,y);g.lineTo(bX,y+cell);break;case 7:case 8:g.moveTo(x,lY);g.lineTo(tX,y);break;case 10:g.moveTo(tX,y);g.lineTo(x+cell,rY);g.moveTo(x,lY);g.lineTo(bX,y+cell);break}}
+    const hi=L>.95;g.strokeStyle=hi?'rgba(255,159,122,'+(idx?.9:.55)+')':idx?'rgba(120,145,255,.5)':'rgba(239,236,230,'+(.06+L*.1).toFixed(3)+')';g.lineWidth=idx?1.3:.8;g.stroke()}
 }
-/* ---------- next class card ---------- */
-function nextClass(){
-  for(const d of DAYS){for(const c of classesOn(d)){if(!isPast(c)&&!S.cancel[c.id]){const n=roster(c).length,cap=TYPES[c.type].cap;if(n<cap)return[c,n,cap]}}}
-  return null;
-}
-function renderNext(){
-  const x=nextClass();const e=$('#nextc');if(!x){e.innerHTML='<small>Próxima clase</small><p class="t">Sin plazas esta semana</p>';return}
-  const[c,n,cap]=x;e.innerHTML='<small>Próxima clase con plaza · '+(c.date===DAYS[0]?'hoy':fmtD(c.date))+'</small><p class="t">'+c.h+' · '+esc(c.title)+'</p>'+dots(n,cap,c.type)+'<a class="btn pri sm" style="margin-top:12px;width:100%" href="#mi-area">Reservar plaza</a>';
-}
-/* ---------- public schedule ---------- */
+function loop(ts){requestAnimationFrame(loop);if(!vis||ts-last<33)return;last=ts;topo(ts/1000)}
+const heroEl=$('.hero');
+fit();tx=W*.62;ty=H*.6;mx=tx;my=ty;topo(0);
+const tro=new ResizeObserver(()=>{fit();topo(last/1000)});tro.observe(cv);
+heroEl.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top});
+heroEl.addEventListener('pointerleave',()=>{tx=W*.62;ty=H*.6});
+const hio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});hio.observe(heroEl);
+if(!RM)requestAnimationFrame(loop);
+
+/* ---------- marquee + visuals ---------- */
+const MQ=['Entrenamiento personal','Fuerza en grupo','Pilates','Nutrición','Monte Carmelo','Máximo 8 personas'];
+$('#mq').innerHTML=[...MQ,...MQ].map(t=>'<span>'+t+'<i></i></span>').join('');
+$('#eight').innerHTML=Array.from({length:8},(_,i)=>{const x=60+i*42,o=i<6?1:.3;return'<circle cx="'+(x+12)+'" cy="300" r="13" fill="#fff" opacity="'+o+'"/><path d="M'+x+' 345q12-26 24 0" stroke="#fff" stroke-width="8" fill="none" opacity="'+o+'" stroke-linecap="round"/>'}).join('')+'<text x="220" y="388" text-anchor="middle" fill="#fff" opacity=".75" font-family="Inter" font-size="16">6 de 8 plazas ocupadas</text>';
+(function(){let o='<circle cx="220" cy="190" r="170" fill="#e2ded6"/>';const parts=[[.4,'#3D5BFF','Proteína'],[.3,'#FF9F7A','Hidratos'],[.3,'#0b0c10','Verdura']];let a0=-Math.PI/2;parts.forEach(([p,c,l])=>{const a1=a0+p*Math.PI*2,r=132,x0=220+r*Math.cos(a0),y0=190+r*Math.sin(a0),x1=220+r*Math.cos(a1),y1=190+r*Math.sin(a1);o+='<path d="M220 190L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" fill="'+c+'" stroke="#e2ded6" stroke-width="7"/>';const am=(a0+a1)/2;o+='<text x="'+(220+78*Math.cos(am)).toFixed(1)+'" y="'+(196+78*Math.sin(am)).toFixed(1)+'" text-anchor="middle" fill="'+(c==='#FF9F7A'?'#1a0e08':'#fff')+'" font-family="Inter" font-weight="600" font-size="16">'+l+'</text>';a0=a1});o+='<text x="220" y="392" text-anchor="middle" fill="#55555e" font-family="Inter" font-size="15">Reparto orientativo, se ajusta a cada persona</text>';$('#plate').innerHTML=o})();
+
+/* ---------- progress profile ---------- */
+const STOPS=[['Valoración','Semana 1','Movimiento, fuerza de base, composición corporal y hábitos. Sabes de dónde partes.'],['Plan','Semana 1','Bloques que combinan fuerza, Pilates y nutrición según tu objetivo.'],['Trabajo','Semanas 2 a 6','Grupos de ocho o sesión personal, con la técnica corregida en cada serie.'],['Revisión','Semana 6','Se vuelve a medir, se ajusta el plan y empieza el siguiente bloque.']];
+$('#stops').innerHTML=STOPS.map(([t,k,p])=>'<div class="rv"><span class="k">'+k+'</span><h3>'+t+'</h3><p>'+p+'</p></div>').join('');
+const prof=$('#prof');
+function drawProf(){const Wp=prof.clientWidth,Hp=prof.clientHeight;if(!Wp)return;const n=4,cw=Wp/n,ys=[.82,.62,.36,.1].map(v=>v*Hp);const pts=[[0,Hp*.95]];const r=rnd(5);
+  for(let i=0;i<n;i++){const x0=i*cw,x1=x0+cw*.5;const py=pts[pts.length-1][1],px=pts[pts.length-1][0];for(let k=1;k<=5;k++){pts.push([px+(x1-px)*k/6,py+(ys[i]-py)*k/6+(r()-.5)*Hp*.06])}pts.push([x1,ys[i]])}
+  pts.push([Wp,ys[3]+Hp*.04]);
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  let o='<defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9F7A" stop-opacity=".4"/><stop offset="1" stop-color="#3D5BFF" stop-opacity="0"/></linearGradient></defs>';
+  for(let k=1;k<4;k++)o+='<line x1="0" x2="'+Wp+'" y1="'+(Hp*k/4)+'" y2="'+(Hp*k/4)+'" stroke="#262833" stroke-dasharray="2 6"/>';
+  o+='<path d="'+d+' L'+Wp+' '+Hp+' L0 '+Hp+'Z" fill="url(#pg)"/><path d="'+d+'" fill="none" stroke="#efece6" stroke-width="2.5" stroke-linejoin="round"/>';
+  ys.forEach((y,i)=>{const x=i*cw+cw*.5;o+='<line x1="'+x+'" x2="'+x+'" y1="'+y+'" y2="'+Hp+'" stroke="#efece6" stroke-opacity=".25"/><circle cx="'+x+'" cy="'+y+'" r="'+(i===3?11:7)+'" fill="'+(i===3?'#FF9F7A':'#121319')+'" stroke="'+(i===3?'#FF9F7A':'#efece6')+'" stroke-width="3"/>';
+    if(Wp>520)o+='<text x="'+(x+16)+'" y="'+(y+5)+'" fill="#efece6" font-family="Archivo" font-stretch="115%" font-weight="800" font-size="16" style="paint-order:stroke;stroke:#121319;stroke-width:5px">'+STOPS[i][0]+'</text>'});
+  prof.innerHTML=o}
+const pro=new ResizeObserver(drawProf);pro.observe(prof);
+
+/* ---------- next class + public schedule ---------- */
+function nextClass(){for(const d of DAYS)for(const c of classesOn(d)){if(!isPast(c)&&!S.cancel[c.id]){const n=roster(c).length,cap=TYPES[c.type].cap;if(n<cap)return[c,n,cap]}}return null}
+function renderNext(){const x=nextClass(),e=$('#nextc');if(!x){e.innerHTML='<small>Sin plazas esta semana</small>';return}const[c,n,cap]=x;
+  e.innerHTML='<small><i class="live"></i>Próxima clase con plaza · '+(c.date===DAYS[0]?'hoy':fmtD(c.date))+' · '+until(c)+'</small><p class="t">'+c.h+' · '+esc(c.title)+'</p>'+segs(n,cap,c.type)+'<a class="btn pea sm" style="margin-top:16px;width:100%" href="#mi-area">Reservar plaza</a>'}
 let pDay=DAYS[0],pF='todo';
 function renderPublic(){
-  $('#pdays').innerHTML=dayBtns('#pdays',pDay,'data-d');
-  let list=classesOn(pDay).filter(c=>pF==='todo'||c.type===pF);
+  $('#pdays').innerHTML=dayBtns(pDay,'data-d');
+  const list=classesOn(pDay).filter(c=>pF==='todo'||c.type===pF);
   $('#pslots').innerHTML=list.length?list.map(c=>{const n=roster(c).length,cap=TYPES[c.type].cap,past=isPast(c),off=S.cancel[c.id];
-    return'<div class="slot tp-'+c.type+(past?' past':'')+(off?' off2':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><span class="tag"></span>'+esc(c.title)+'</p><p class="d">Con Juanjo · sala '+(c.type==='pilates'?'Pilates':'de fuerza')+'</p></div><div class="cap">'+(off?'<small>Clase cancelada</small>':dots(n,cap,c.type))+'</div><div class="act">'+(past||off?'':'<a class="btn sm" href="#mi-area">'+(n<cap?'Reservar':'Lista de espera')+'</a>')+'</div></div>'}).join(''):'<div class="empty">Domingo: el estudio descansa. Vuelve el lunes a las 7:00.</div>';
-}
+    return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">Con Juanjo · sala '+(c.type==='pilates'?'de Pilates':'de fuerza')+'</p></div>'+(off?'<small style="color:var(--mut)">Cancelada</small>':segs(n,cap,c.type))+'<div class="act">'+(past?'<small style="color:var(--mut)">Terminada</small>':off?'':'<a class="btn sm" href="#mi-area">'+(n<cap?'Reservar':'Lista de espera')+'</a>')+'</div></div>'}).join(''):'<div class="empty">Domingo: el estudio descansa. Vuelve el lunes a las 7:00.</div>'}
 $('#pdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){pDay=b.dataset.d;renderPublic()}});
 $('#pfilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;pF=b.dataset.f;document.querySelectorAll('#pfilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPublic()});
 
-/* ---------- method + creds + portrait + map ---------- */
-const STEPS=[['Valoración','Movimiento, fuerza de base, composición corporal y hábitos. Sabes de dónde partes.','M10 80 L60 40 L100 60 L150 20 L190 50'],['Ruta','Un plan por bloques que combina fuerza, Pilates y pautas de comida según tu objetivo.','M10 80 C60 80 70 30 110 30 S170 60 190 20'],['Entreno','En grupos de ocho como mucho o en sesión personal, con la técnica corregida en cada serie.','M10 80 L50 80 L50 55 L90 55 L90 35 L130 35 L130 15 L190 15'],['Revisión','Cada 6 semanas se vuelve a medir y se ajusta el plan. Sin estancarse.','M20 50 A40 30 0 1 1 100 50 A40 30 0 1 1 180 50']];
-$('#steps').innerHTML=STEPS.map(([t,p,d],i)=>'<div class="step"><svg viewBox="0 0 200 96" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="'+(i===3?'var(--pea)':'var(--cob)')+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><h3>'+t+'</h3><p>'+p+'</p></div>').join('');
-const CREDS=['Titulado en actividad física y deporte','Titulado en entrenamiento personal','Titulado en Pilates','Titulado en dietética'];
-$('#creds').innerHTML=CREDS.map((c,i)=>'<li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="'+(i===2?'var(--pea)':'var(--cob)')+'"/><path d="M8 14.5l4 4 8-9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+c+'</li>').join('');
-(function(){const r=rnd(7);let o='<rect width="400" height="500" fill="#2340E8"/>';for(let i=0;i<14;i++){o+='<ellipse cx="'+(250+r()*20)+'" cy="'+(180+r()*20)+'" rx="'+(30+i*22)+'" ry="'+(22+i*17)+'" fill="none" stroke="rgba(255,255,255,'+(.25-i*.012)+')" stroke-width="1.3" transform="rotate('+(-18+i)+' 250 180)"/>'}
-o+='<circle cx="250" cy="180" r="16" fill="#FF9F7A"/><text x="34" y="452" fill="#fff" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="150" opacity=".95">JJ</text><text x="38" y="300" fill="#dfe4ff" font-family="Inter" font-size="15">Retrato pendiente de sesión de fotos</text>';$('#portrait').innerHTML=o})();
-(function(){let o='<rect width="640" height="440" fill="#151a33"/>';const r=rnd(11);for(let i=0;i<9;i++){o+='<path d="M'+(-20)+' '+(60+i*42)+' C160 '+(20+i*44+r()*30)+' 420 '+(90+i*40-r()*30)+' 660 '+(50+i*44)+'" fill="none" stroke="rgba(120,140,255,.22)" stroke-width="1.2"/>'}
-o+='<path d="M90 0 C120 120 80 260 140 440" stroke="#3a4170" stroke-width="10" fill="none"/><text x="150" y="40" fill="#8f99c9" font-family="Inter" font-size="14">M-607</text><path d="M0 330 C220 300 420 360 640 320" stroke="#3a4170" stroke-width="10" fill="none"/><text x="470" y="312" fill="#8f99c9" font-family="Inter" font-size="14">M-40</text>';
-o+='<path d="M380 0 C390 140 420 200 470 440" stroke="#3a4170" stroke-width="6" fill="none"/>';
-[['Montecarmelo',330,190,1],['Las Tablas',520,150,0],['Mirasierra',180,250,0],['Tres Olivos',430,270,0],['Fuencarral',300,390,0]].forEach(([n,x,y,me])=>{o+=me?'<circle cx="'+x+'" cy="'+y+'" r="34" fill="rgba(35,64,232,.45)"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="#FF9F7A" stroke="#fff" stroke-width="3"/><text x="'+(x+22)+'" y="'+(y-22)+'" fill="#fff" font-family="Archivo" font-weight="800" font-stretch="118%" font-size="22" style="paint-order:stroke;stroke:#151a33;stroke-width:5px">ALZA</text><text x="'+(x+22)+'" y="'+(y+2)+'" fill="#dfe4ff" font-family="Inter" font-size="15" style="paint-order:stroke;stroke:#151a33;stroke-width:4px">'+n+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#8f99c9"/><text x="'+(x+10)+'" y="'+(y+5)+'" fill="#8f99c9" font-family="Inter" font-size="14" style="paint-order:stroke;stroke:#151a33;stroke-width:4px">'+n+'</text>'});
-o+='<text x="20" y="425" fill="#6c76a8" font-family="Inter" font-size="13">Plano esquemático, no a escala</text>';$('#map').innerHTML=o})();
+/* ---------- coach, map, final ---------- */
+$('#creds').innerHTML=[['Titulado en actividad física y deporte',''],['Titulado en entrenamiento personal',''],['Titulado en Pilates',''],['Titulado en dietética','Más de 3 años como nutricionista']].map(([c,s],i)=>'<li><span>0'+(i+1)+'</span><div>'+c+(s?'<small>'+s+'</small>':'')+'</div></li>').join('');
+(function(){const r=rnd(9);let o='<defs><radialGradient id="pgr" cx=".65" cy=".35" r=".85"><stop offset="0" stop-color="#5a74ff"/><stop offset="1" stop-color="#1b2aa0"/></radialGradient><radialGradient id="emb" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#FF9F7A" stop-opacity=".55"/><stop offset="1" stop-color="#FF9F7A" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="url(#pgr)"/><rect width="400" height="500" fill="url(#emb)"/>';
+  for(let i=0;i<22;i++){o+='<ellipse cx="'+(262+r()*14).toFixed(1)+'" cy="'+(170+r()*14).toFixed(1)+'" rx="'+(18+i*17)+'" ry="'+(13+i*13)+'" fill="none" stroke="rgba(255,255,255,'+(.32-i*.012).toFixed(3)+')" stroke-width="1.2" transform="rotate('+(-22+i*1.3)+' 262 170)"/>'}
+  o+='<circle cx="262" cy="170" r="9" fill="#FF9F7A"/><text x="28" y="410" fill="#fff" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="170" letter-spacing="-8">JJ</text>';$('#portrait').innerHTML=o})();
+(function(){let o='<rect width="640" height="480" fill="#121319"/>';const r=rnd(11);for(let i=0;i<14;i++){o+='<path d="M-20 '+(30+i*34)+' C160 '+(i*36+r()*40).toFixed(0)+' 420 '+(60+i*33-r()*40).toFixed(0)+' 660 '+(20+i*35)+'" fill="none" stroke="rgba(61,91,255,.22)" stroke-width="1"/>'}
+  o+='<path d="M95 0 C125 130 80 280 150 480" stroke="#262833" stroke-width="12" fill="none"/><text x="160" y="40" fill="#6b6c78" font-family="Inter" font-size="14">M-607</text><path d="M0 370 C220 330 420 400 640 350" stroke="#262833" stroke-width="12" fill="none"/><text x="480" y="345" fill="#6b6c78" font-family="Inter" font-size="14">M-40</text><path d="M390 0 C400 150 430 220 480 480" stroke="#262833" stroke-width="7" fill="none"/>';
+  [['Montecarmelo',330,205,1],['Las Tablas',525,160,0],['Mirasierra',180,270,0],['Tres Olivos',430,295,0],['Fuencarral',300,430,0]].forEach(([n,x,y,me])=>{o+=me?'<circle cx="'+x+'" cy="'+y+'" r="60" fill="rgba(255,159,122,.10)"/><circle cx="'+x+'" cy="'+y+'" r="34" fill="rgba(255,159,122,.22)"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="#FF9F7A" stroke="#0b0c10" stroke-width="4"/><text x="'+(x+24)+'" y="'+(y-18)+'" fill="#efece6" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="24" style="paint-order:stroke;stroke:#121319;stroke-width:6px">FORJA</text><text x="'+(x+24)+'" y="'+(y+6)+'" fill="#c9c8cf" font-family="Inter" font-size="15" style="paint-order:stroke;stroke:#121319;stroke-width:5px">'+n+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#6b6c78"/><text x="'+(x+10)+'" y="'+(y+5)+'" fill="#8b8c98" font-family="Inter" font-size="14" style="paint-order:stroke;stroke:#121319;stroke-width:4px">'+n+'</text>'});
+  o+='<text x="20" y="465" fill="#55565f" font-family="Inter" font-size="13">Plano esquemático, no a escala</text>';$('#map').innerHTML=o})();
+(function(){let o='';for(let i=0;i<16;i++)o+='<path d="M-50 '+(80+i*34)+' C300 '+(i*30)+' 800 '+(160+i*32)+' 1250 '+(60+i*36)+'" fill="none" stroke="#1a0e08" stroke-width="1.2"/>';$('#fbg').innerHTML=o})();
 
 /* ---------- área personal ---------- */
-let tab='clases',aDay=DAYS[0],pSel=null,adTab='agenda',q='';
-const myClasses=()=>{const out=[];for(const d of DAYS){for(const c of classesOn(d).concat(personal(d))){if((S.roster[c.id]||[]).includes(ME))out.push(c)}}return out};
-function renderArea(){
-  const b=$('#abody');$('#bOut').hidden=!S.role;$('#who').textContent=S.role==='socio'?'Área de socio · '+ME:S.role==='admin'?'Administración · Juanjo':'Área personal';
-  if(!S.role){b.innerHTML='<h2 style="text-align:center;margin-bottom:10px">Entra a tu área</h2><p class="lead" style="text-align:center;margin:0 auto 30px">Elige cómo quieres ver la demostración.</p><div class="login"><div class="box"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--cobt)"/><circle cx="28" cy="22" r="8" fill="var(--cob)"/><path d="M13 44c3-9 9-12 15-12s12 3 15 12" fill="var(--cob)"/></svg><h3>Soy socio</h3><p>Reserva clases de fuerza y Pilates, pide sesiones personales, consulta tu bono y anula si lo necesitas.</p><button class="btn pri" data-role="socio" type="button">Entrar como socio</button></div><div class="box"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="var(--peat)"/><rect x="15" y="16" width="26" height="26" rx="5" fill="none" stroke="var(--ink)" stroke-width="3.5"/><path d="M15 24h26M22 12v8M34 12v8" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="33" r="3.5" fill="#FF9F7A"/></svg><h3>Soy el estudio</h3><p>Agenda del día, ocupación, pase de lista, cancelar o crear clases y la ficha de cada socio.</p><button class="btn" data-role="admin" type="button">Entrar como administrador</button></div></div>';return}
-  if(S.role==='socio')return renderSocio(b);
-  renderAdmin(b);
-}
-function classRow(c,admin){
-  const R=roster(c),n=R.length,cap=TYPES[c.type].cap,mine=R.includes(ME),past=isPast(c),off=S.cancel[c.id],w=(S.wait[c.id]||[]);
-  let act='';
-  if(off)act='<small>Cancelada por el estudio</small>';else if(past)act='<small>Terminada</small>';
-  else if(mine)act='<button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button>';
-  else if(n<cap)act='<button class="btn pri sm" data-x="reservar" data-id="'+c.id+'">Reservar</button>';
-  else act=w.includes(ME)?'<button class="btn sm" data-x="salirw" data-id="'+c.id+'">Salir de la espera ('+(w.indexOf(ME)+1)+'º)</button>':'<button class="btn sm" data-x="esperar" data-id="'+c.id+'">Lista de espera</button>';
-  return'<div class="slot tp-'+c.type+(past?' past':'')+(off?' off2':'')+'" style="background:var(--bg)"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><span class="tag"></span>'+esc(c.title)+'</p><p class="d">'+(mine?'<b style="color:var(--ok)">Tienes plaza</b>':'Con Juanjo')+'</p></div><div class="cap">'+dots(n,cap,c.type)+'</div><div class="act">'+act+'</div></div>';
-}
-function renderSocio(b){
-  const mc=myClasses().filter(c=>!isPast(c));
-  const nx=mc[0];
-  const ring=(n,t,cls)=>'<div class="ring '+cls+'">'+Array.from({length:t},(_,i)=>'<i class="'+(i<n?'':'u')+'"></i>').join('')+'</div>';
-  let main='';
-  if(tab==='clases'){main='<div class="days" role="group" aria-label="Día" id="adays" style="margin-top:0">'+dayBtns('',aDay,'data-ad')+'</div><div class="slots">'+(classesOn(aDay).map(c=>classRow(c)).join('')||'<div class="empty">Domingo sin clases.</div>')+'</div>'}
-  else if(tab==='personal'){const sl=personal(aDay);main='<div class="days" role="group" aria-label="Día" id="adays" style="margin-top:0">'+dayBtns('',aDay,'data-ad')+'</div><div class="panel"><h3>Sesión personal de 50 minutos</h3><p style="color:var(--mut);margin-top:6px">Elige hora libre con Juanjo el '+fmtD(aDay)+'.</p>'+(sl.length?'<div class="pgrid">'+sl.map(s=>'<button type="button" data-ps="'+s.id+'" aria-pressed="'+(pSel===s.id)+'"'+((s.who&&s.who!==ME)||isPast(s)?' disabled':'')+'>'+s.h+(s.who===ME?' ✓':'')+'</button>').join('')+'</div><div class="form" style="margin-top:16px"><label for="pobj">Objetivo de la sesión<select id="pobj"><option>Fuerza y técnica</option><option>Pérdida de grasa</option><option>Readaptación de lesión</option><option>Revisión de plan y nutrición</option></select></label><button class="btn pri" id="pBook" type="button"'+(pSel?'':' disabled')+'>Confirmar sesión</button></div>':'<div class="empty" style="margin-top:12px">Sin sesiones personales este día.</div>')+'</div>'}
-  else{main='<div class="mine">'+(mc.length?mc.map(c=>'<div class="it tp-'+c.type+'"><span class="disp" style="font-weight:800;font-size:22px;white-space:nowrap">'+c.h+'</span><div class="grow"><b><span class="tag"></span>'+esc(c.title)+'</b><br><small style="color:var(--mut)">'+fmtD(c.date)+'</small></div><button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button></div>').join(''):'<div class="empty">No tienes reservas. Elige una clase en «Reservar clase».</div>')+'</div><p class="note">Anulación gratuita hasta 4 horas antes.</p>'}
-  b.innerHTML='<div class="two"><div><h2 style="font-size:clamp(28px,3.4vw,40px)">Hola, Lucía</h2><p class="lead" style="margin:8px 0 20px">'+(nx?'Tu próxima sesión: <b style="color:var(--ink)">'+esc(nx.title)+'</b>, '+fmtD(nx.date)+' a las '+nx.h+'.':'Aún no tienes reservas esta semana.')+'</p><div class="tabs" role="tablist">'+[['clases','Reservar clase'],['personal','Sesión personal'],['mis','Mis reservas ('+mc.length+')']].map(([k,t])=>'<button role="tab" data-tab="'+k+'" aria-selected="'+(tab===k)+'">'+t+'</button>').join('')+'</div>'+main+'</div><aside style="display:grid;gap:14px"><div class="bono"><div><small style="opacity:.8">Bono de grupo · fuerza y Pilates</small><p class="disp" style="font-size:30px;font-weight:800">'+S.bonoG+' de 10</p></div>'+ring(S.bonoG,10,'')+'<div><small style="opacity:.8">Bono personal</small><p class="disp" style="font-size:24px;font-weight:800">'+S.bonoP+' de 4</p></div>'+ring(S.bonoP,4,'p')+'<small style="opacity:.8">Válidos hasta el 31 de enero</small></div><div class="panel"><h3>Tu plan</h3><p style="color:var(--mut);margin-top:6px">Bloque 2 de fuerza · semana 3 de 6. Próxima revisión con medición: 20 de enero.</p></div></aside></div><p class="note">Socio y datos de ejemplo.</p>';
-}
-function renderAdmin(b){
-  let tot=0,occ=0,todayB=0,todayFree=0,wl=0;
-  for(const d of DAYS.slice(0,7)){for(const c of classesOn(d)){if(S.cancel[c.id])continue;const n=roster(c).length,cap=TYPES[c.type].cap;tot+=cap;occ+=n;wl+=(S.wait[c.id]||[]).length;if(d===DAYS[0]){todayB+=n;todayFree+=isPast(c)?0:cap-n}}}
-  const pct=tot?Math.round(occ/tot*100):0;
-  const pToday=DAYS.slice(0,7).reduce((a,d)=>a+personal(d).filter(s=>s.who).length,0);
-  let main='';
-  if(adTab==='agenda'){const cl=classesOn(aDay),ps=personal(aDay);
-    main='<div class="days" role="group" aria-label="Día" id="adays" style="margin-top:0">'+dayBtns('',aDay,'data-ad')+'</div>'+(cl.length?cl.map(c=>{const R=roster(c),cap=TYPES[c.type].cap,off=S.cancel[c.id],w=S.wait[c.id]||[];const at=S.att[c.id]||[];
-      return'<div class="aslot tp-'+c.type+'"><div class="row"><span class="disp" style="font-weight:800;font-size:24px;white-space:nowrap">'+c.h+'</span><div class="grow"><b><span class="tag"></span>'+esc(c.title)+'</b>'+(off?' <span class="chip" style="color:#c0392b">Cancelada</span>':'')+'<br><small style="color:var(--mut)">'+R.length+' de '+cap+' plazas · '+at.length+' presentes'+(w.length?' · '+w.length+' en espera':'')+'</small></div><button class="btn sm" data-x="'+(off?'reactivar':'cancelar')+'" data-id="'+c.id+'">'+(off?'Reactivar':'Cancelar clase')+'</button></div>'+(R.length&&!off?'<div class="roster">'+R.map(n=>'<label><input type="checkbox" data-att="'+c.id+'" value="'+esc(n)+'"'+(at.includes(n)?' checked':'')+'>'+esc(n)+'</label>').join('')+'</div>':'')+'</div>'}).join(''):'<div class="empty">Domingo: sin clases.</div>')+
-      (ps.length?'<h3 style="margin:22px 0 10px">Sesiones personales</h3><div class="mine">'+ps.map(s=>'<div class="it"><span class="disp" style="font-weight:800;font-size:20px">'+s.h+'</span><div class="grow">'+(s.who?'<b>'+esc(s.who)+'</b>':'<span style="color:var(--mut)">Hueco libre</span>')+'</div></div>').join('')+'</div>':'')}
-  else if(adTab==='nueva'){main='<div class="panel" style="max-width:560px"><h3>Añadir una clase</h3><form class="form" id="fNew" style="margin-top:14px"><label for="nT">Tipo<select id="nT"><option value="fuerza">Fuerza en grupo (máx. 8)</option><option value="pilates">Pilates (máx. 8)</option></select></label><label for="nD">Día<select id="nD">'+DAYS.map(d=>'<option value="'+d+'">'+fmtD(d)+'</option>').join('')+'</select></label><label for="nH">Hora<input id="nH" type="time" value="17:00" required></label><label for="nN">Nombre visible<input id="nN" type="text" value="Fuerza · técnica de sentadilla" maxlength="60" required></label><button class="btn pri" type="submit">Publicar clase</button></form></div>'}
-  else{const list=NAMES.concat([ME]).filter(n=>n.toLowerCase().includes(q.toLowerCase())).map(n=>{const r=rnd(hash(n));return[n,['Fuerza 2 días','Fuerza 3 días','Pilates 2 días','Fuerza + Pilates','Bono personal'][Math.floor(r()*5)],n===ME?S.bonoG:Math.floor(r()*10),Math.floor(r()*9)+1]});
-    main='<div class="panel"><div class="form" style="max-width:360px;margin-bottom:12px"><label for="qS">Buscar socio<input id="qS" type="search" value="'+esc(q)+'" placeholder="Nombre"></label></div><div class="scroll"><table class="stack"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Sesiones en bono</th><th class="num">Última visita</th></tr></thead><tbody>'+list.map(([n,p,s,v])=>'<tr><td><b>'+esc(n)+'</b></td><td>'+p+'</td><td class="num">'+s+'</td><td class="num">hace '+v+' día'+(v>1?'s':'')+'</td></tr>').join('')+'</tbody></table></div></div>'}
-  b.innerHTML='<h2 style="font-size:clamp(28px,3.4vw,40px)">Hola, Juanjo</h2><div class="kpis"><div class="kpi"><b>'+pct+'%</b><span>Ocupación, próximos 7 días ('+occ+' de '+tot+' plazas)</span><div class="bar"><i style="width:'+pct+'%"></i></div></div><div class="kpi"><b>'+todayB+'</b><span>Reservas en clases de hoy</span></div><div class="kpi"><b>'+todayFree+'</b><span>Plazas libres hoy</span></div><div class="kpi"><b>'+pToday+'</b><span>Sesiones personales, 7 días</span></div><div class="kpi"><b>'+wl+'</b><span>Personas en lista de espera</span></div></div><div class="tabs" role="tablist">'+[['agenda','Agenda'],['nueva','Nueva clase'],['socios','Socios']].map(([k,t])=>'<button role="tab" data-atab="'+k+'" aria-selected="'+(adTab===k)+'">'+t+'</button>').join('')+'</div>'+main+'<p class="note">Datos de ejemplo.</p>';
-}
+const IC={home:'<path d="M3 10l7-6 7 6v7H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',cal:'<rect x="3" y="4" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h14M7 2v4M13 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',one:'<circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 17c1-4 3.5-5.5 6-5.5s5 1.5 6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',list:'<path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.2" fill="currentColor"/><circle cx="3.5" cy="10" r="1.2" fill="currentColor"/><circle cx="3.5" cy="15" r="1.2" fill="currentColor"/>',plus:'<path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',users:'<circle cx="7" cy="7" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 16c.8-3 2.6-4.3 5-4.3s4.2 1.3 5 4.3M12.5 12c2.6-.4 4.4.8 5.2 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',out:'<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'};
+const ico=k=>'<svg viewBox="0 0 20 20" aria-hidden="true">'+IC[k]+'</svg>';
+let view='inicio',aDay=DAYS[0],pSel=null,q='';
+const myClasses=()=>{const out=[];for(const d of DAYS)for(const c of classesOn(d).concat(personal(d)))if((S.roster[c.id]||[]).includes(ME))out.push(c);return out.sort((a,b)=>at(a)-at(b))};
+const ring=(v,t,col,lab)=>{const C=2*Math.PI*46;return'<div class="ring"><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="46" fill="none" stroke="#2a2c37" stroke-width="12"/><circle cx="58" cy="58" r="46" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*v/t).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 58 58)"/><text x="58" y="66" text-anchor="middle" fill="#efece6" font-family="Archivo" font-stretch="115%" font-weight="850" font-size="24">'+v+'/'+t+'</text></svg><span>'+lab+'</span></div>'};
+function shell(items,body){const isA=S.role==='admin';
+  return'<div class="app"><aside class="side"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg><span>FORJA</span></a><div class="me"><div class="av'+(isA?' c':'')+'">'+(isA?'JJ':'LM')+'</div><div><b>'+(isA?'Juanjo':ME)+'</b><small>'+(isA?'Administración':'Socia · Fuerza + Pilates')+'</small></div></div><nav class="snav">'+items.map(([k,t,i])=>'<button type="button" data-v="'+k+'" aria-current="'+(view===k)+'" title="'+t+'">'+ico(i)+'<span>'+t+'</span></button>').join('')+'</nav><div class="sfoot"><p class="demo">Modo demostración: los datos se guardan solo en este navegador.</p><button class="btn sm" type="button" id="bReset">Reiniciar demo</button><button class="btn sm" type="button" id="bOut" title="Salir">'+ico('out')+'<span>Salir</span></button></div></aside><div class="amain">'+body+'</div></div>'}
+function classRow(c){
+  const R=roster(c),n=R.length,cap=TYPES[c.type].cap,mine=R.includes(ME),past=isPast(c),off=S.cancel[c.id],w=S.wait[c.id]||[];let a;
+  if(off)a='<span class="badge r">Cancelada</span>';else if(past)a='<small style="color:var(--mut)">Terminada</small>';
+  else if(mine)a='<button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button>';
+  else if(n<cap)a='<button class="btn pea sm" data-x="reservar" data-id="'+c.id+'">Reservar</button>';
+  else a=w.includes(ME)?'<button class="btn sm" data-x="salirw" data-id="'+c.id+'">En espera · '+(w.indexOf(ME)+1)+'º</button>':'<button class="btn sm" data-x="esperar" data-id="'+c.id+'">Lista de espera</button>';
+  return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">'+(mine?'<span class="badge">Tienes plaza</span>':'Con Juanjo')+'</p></div>'+segs(n,cap,c.type)+'<div class="act">'+a+'</div></div>'}
+function renderArea(){const el=$('#area');
+  if(!S.role){el.innerHTML='<div class="login"><div class="box"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg>FORJA</a><h1 style="font-size:clamp(36px,5vw,64px);margin-top:36px">Entra a tu área</h1><p class="lead" style="margin-top:14px">Demostración: elige si quieres verla como socia o como el estudio.</p><div class="opts"><button class="opt" data-role="socio" type="button"><div class="av">LM</div><h3>Soy socia</h3><p>Reserva fuerza y Pilates, pide sesiones personales, mira tus bonos y anula si lo necesitas.</p><span class="go">Entrar como socia <svg><use href="#ar"/></svg></span></button><button class="opt" data-role="admin" type="button"><div class="av c">JJ</div><h3>Soy el estudio</h3><p>Agenda del día, ocupación de la semana, pase de lista, cancelar o crear clases y fichas de socios.</p><span class="go">Entrar como administrador <svg><use href="#ar"/></svg></span></button></div><p style="margin-top:26px"><a href="#inicio" style="color:var(--mut)">← Volver a la web</a></p></div></div>';return}
+  el.innerHTML=S.role==='socio'?shell([['inicio','Inicio','home'],['clases','Reservar clase','cal'],['personal','Sesión personal','one'],['mis','Mis reservas','list']],socio()):shell([['inicio','Agenda','cal'],['nueva','Nueva clase','plus'],['socios','Socios','users']],admin())}
+function socio(){
+  const mc=myClasses().filter(c=>!isPast(c)),nx=mc[0];
+  if(view==='inicio'){const wk=[2,3,2,3,3,1,3,2];
+    return'<div class="atop"><div><h1>Hola, Lucía</h1><p>'+(mc.length?'Tienes '+mc.length+' reserva'+(mc.length>1?'s':'')+' en los próximos días.':'Aún no tienes reservas esta semana.')+'</p></div><button class="btn pea" data-v="clases" type="button">Reservar clase</button></div>'+
+    '<div class="grid2"><div class="hcard"><svg class="bg" viewBox="0 0 340 340" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<circle cx="170" cy="170" r="'+(18+i*16)+'" fill="none" stroke="#fff" stroke-width="1"/>').join('')+'</svg><span class="k">Tu próxima sesión</span>'+(nx?'<p class="t">'+esc(nx.title)+'</p><span style="position:relative">'+fmtD(nx.date)+' · '+nx.h+'</span><div class="cd"><b>'+until(nx)+'</b><button class="btn sm" style="color:#fff;border-color:rgba(255,255,255,.5)" data-x="anular" data-id="'+nx.id+'">Anular</button></div>':'<p class="t">Nada reservado todavía</p><div class="cd"><button class="btn ink sm" data-v="clases" type="button">Ver clases libres</button></div>')+'</div>'+
+    '<div class="panel"><h3>Tus bonos</h3><div class="rings">'+ring(S.bonoG,10,'#3D5BFF','Grupo')+ring(S.bonoP,4,'#FF9F7A','Personal')+'</div><p class="note" style="text-align:center">Válidos hasta el 31 de enero</p></div></div>'+
+    '<div class="grid2" style="margin-top:16px"><div class="panel"><h3>Sesiones por semana</h3><div class="bars" style="--n:8">'+wk.map((v,i)=>'<div><span class="v">'+v+'</span><span class="bw"><span class="b'+(i===7?' now':'')+'" style="height:'+(v/3*100)+'%"></span></span><span class="l">'+(i===7?'Esta':'S'+(i+1))+'</span></div>').join('')+'</div><p class="note">Historial de ejemplo.</p></div>'+
+    '<div class="panel"><h3>Tu plan</h3><p style="font-family:Archivo;font-stretch:115%;font-weight:800;font-size:24px">Bloque 2 · semana 3 de 6</p><div class="tr"><i style="width:50%"></i></div><p style="color:var(--mut);margin-top:14px">Objetivo: fuerza en tren inferior y espalda sana. Próxima medición el 20 de enero.</p></div></div>'}
+  if(view==='clases')return'<div class="atop"><div><h1>Reservar clase</h1><p>Anulación gratuita hasta 4 horas antes. Te quedan '+S.bonoG+' clases en el bono.</p></div></div><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div><div class="rows">'+(classesOn(aDay).map(classRow).join('')||'<div class="empty">Domingo sin clases.</div>')+'</div>';
+  if(view==='personal'){const sl=personal(aDay);return'<div class="atop"><div><h1>Sesión personal</h1><p>50 minutos con Juanjo. Te quedan '+S.bonoP+' en el bono.</p></div></div><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div><div class="grid2"><div class="panel"><h3>Horas libres, '+fmtD(aDay)+'</h3>'+(sl.length?'<div class="pgrid">'+sl.map(s=>'<button type="button" data-ps="'+s.id+'" aria-pressed="'+(pSel===s.id)+'"'+((s.who&&s.who!==ME)||isPast(s)?' disabled':'')+'>'+s.h+'</button>').join('')+'</div>':'<div class="empty">Sin sesiones personales este día.</div>')+'</div><div class="panel"><h3>Detalles</h3><div class="form"><label for="pobj">Objetivo de la sesión<select id="pobj"><option>Fuerza y técnica</option><option>Pérdida de grasa</option><option>Readaptación de lesión</option><option>Revisión de plan y nutrición</option></select></label><button class="btn pea" id="pBook" type="button"'+(pSel?'':' disabled')+'>'+(pSel?'Confirmar a las '+pSel.split('|')[1]:'Elige una hora')+'</button></div></div></div>'}
+  return'<div class="atop"><div><h1>Mis reservas</h1><p>Anulación gratuita hasta 4 horas antes.</p></div></div><div class="list">'+(mc.length?mc.map(c=>'<div class="li t-'+c.type+'"><span class="tm">'+c.h+'</span><div class="grow"><b style="display:flex;gap:8px;align-items:center"><i class="dot"></i>'+esc(c.title)+'</b><small style="color:var(--mut)">'+fmtD(c.date)+' · '+until(c)+'</small></div><button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button></div>').join(''):'<div class="empty">No tienes reservas.<div style="margin-top:14px"><button class="btn pea sm" data-v="clases" type="button">Reservar clase</button></div></div>')+'</div>'}
+function admin(){
+  let tot=0,occ=0,tb=0,tf=0,wl=0;const per=[];
+  for(const d of DAYS.slice(0,7)){let dt=0,dc=0;for(const c of classesOn(d)){if(S.cancel[c.id])continue;const n=roster(c).length,cap=TYPES[c.type].cap;tot+=cap;occ+=n;dt+=cap;dc+=n;wl+=(S.wait[c.id]||[]).length;if(d===DAYS[0]){tb+=n;tf+=isPast(c)?0:cap-n}}per.push([d,dt?Math.round(dc/dt*100):0])}
+  const pct=tot?Math.round(occ/tot*100):0,pt=DAYS.slice(0,7).reduce((a,d)=>a+personal(d).filter(s=>s.who).length,0);
+  const head='<div class="atop"><div><h1>Hola, Juanjo</h1><p>'+fmtD(DAYS[0]).replace(/^./,m=>m.toUpperCase())+' · '+tb+' personas reservadas hoy</p></div><button class="btn pea" data-v="nueva" type="button">'+ico('plus')+'Nueva clase</button></div>';
+  if(view==='inicio'){const cl=classesOn(aDay),ps=personal(aDay);
+    return head+'<div class="grid3"><div class="panel kpi"><b>'+pct+'%</b><span>Ocupación, próximos 7 días · '+occ+' de '+tot+' plazas</span><div class="tr"><i style="width:'+pct+'%"></i></div></div><div class="panel kpi"><b>'+tf+'</b><span>Plazas libres hoy</span></div><div class="panel kpi"><b>'+pt+'</b><span>Sesiones personales, 7 días</span></div><div class="panel kpi"><b>'+wl+'</b><span>En lista de espera</span></div></div>'+
+    '<div class="panel" style="margin-top:16px"><h3>Ocupación por día</h3><div class="bars" style="--n:7">'+per.map(([d,v])=>'<div><span class="v">'+v+'%</span><span class="bw"><span class="b'+(d===aDay?' now':'')+'" style="height:'+v+'%"></span></span><span class="l">'+(d===DAYS[0]?'Hoy':DN[pd(d).getDay()])+'</span></div>').join('')+'</div></div>'+
+    '<h3 style="margin:30px 0 14px">Agenda</h3><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div>'+(cl.length?cl.map(c=>{const R=roster(c),cap=TYPES[c.type].cap,off=S.cancel[c.id],w=S.wait[c.id]||[],att=S.att[c.id]||[];
+      return'<div class="aslot t-'+c.type+'"><div class="top"><span class="tm">'+c.h+'</span><div class="grow"><b style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><i class="dot"></i>'+esc(c.title)+(off?' <span class="badge r">Cancelada</span>':'')+'</b><small style="color:var(--mut)">'+R.length+' de '+cap+' plazas · '+att.length+' presentes'+(w.length?' · '+w.length+' en espera':'')+'</small></div><div style="width:150px">'+segs(R.length,cap,c.type)+'</div><button class="btn sm" data-x="'+(off?'reactivar':'cancelar')+'" data-id="'+c.id+'">'+(off?'Reactivar':'Cancelar')+'</button></div>'+(R.length&&!off?'<div class="roster">'+R.map(n=>'<label><input type="checkbox" data-att="'+c.id+'" value="'+esc(n)+'"'+(att.includes(n)?' checked':'')+'>'+esc(n)+'</label>').join('')+'</div>':'')+'</div>'}).join(''):'<div class="empty">Domingo: sin clases.</div>')+
+    (ps.length?'<h3 style="margin:26px 0 12px">Sesiones personales</h3><div class="list">'+ps.map(s=>'<div class="li"><span class="tm">'+s.h+'</span><div class="grow">'+(s.who?'<b>'+esc(s.who)+'</b>':'<span style="color:var(--mut)">Hueco libre</span>')+'</div>'+(s.who?'<span class="badge">Confirmada</span>':'')+'</div>').join('')+'</div>':'')+'<p class="note">Datos de ejemplo.</p>'}
+  if(view==='nueva')return head+'<div class="panel" style="max-width:600px"><h3>Publicar una clase</h3><form class="form" id="fNew"><label for="nT">Tipo<select id="nT"><option value="fuerza">Fuerza en grupo · máx. 8</option><option value="pilates">Pilates · máx. 8</option></select></label><label for="nD">Día<select id="nD">'+DAYS.map(d=>'<option value="'+d+'">'+fmtD(d)+'</option>').join('')+'</select></label><label for="nH">Hora<input id="nH" type="time" value="17:00" required></label><label for="nN">Nombre visible<input id="nN" type="text" value="Fuerza · técnica de sentadilla" maxlength="60" required></label><button class="btn pea" type="submit">Publicar clase</button></form></div>';
+  const list=NAMES.concat([ME]).filter(n=>n.toLowerCase().includes(q.toLowerCase())).map(n=>{const r=rnd(hash(n));return[n,['Fuerza 2 días','Fuerza 3 días','Pilates 2 días','Fuerza + Pilates','Bono personal'][Math.floor(r()*5)],n===ME?S.bonoG:Math.floor(r()*10),Math.floor(r()*9)+1]});
+  return head+'<div class="panel"><div class="form" style="max-width:380px;margin-bottom:14px"><label for="qS">Buscar socio<input id="qS" type="search" value="'+esc(q)+'" placeholder="Nombre"></label></div><div class="scroll"><table class="stack"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Sesiones en bono</th><th class="num">Última visita</th></tr></thead><tbody>'+list.map(([n,p,s,v])=>'<tr><td data-l="Socio"><b>'+esc(n)+'</b></td><td data-l="Plan">'+p+'</td><td class="num" data-l="Bono">'+(s<2?'<span class="badge r">'+s+'</span>':s)+'</td><td class="num" data-l="Última visita">hace '+v+' día'+(v>1?'s':'')+'</td></tr>').join('')+'</tbody></table></div><p class="note">Socios de ejemplo.</p></div>'}
 const findC=id=>{const d=id.split('|')[0];return classesOn(d).concat(personal(d)).find(c=>c.id===id)};
-function act(x,id){
-  const c=findC(id);if(!c)return;const R=roster(c).slice();
-  if(x==='reservar'){if(S.bonoG<=0){toast('Tu bono de grupo está agotado');return}R.push(ME);setR(c,R);S.bonoG--;toast('Plaza reservada: '+c.title+', '+c.h)}
-  if(x==='anular'){setR(c,R.filter(n=>n!==ME));if(c.type==='personal')S.bonoP++;else S.bonoG++;const w=S.wait[id]||[];if(w.length&&c.type!=='personal'){const nx=w.shift();S.roster[id].push(nx);toast('Anulada. La plaza pasa a '+nx)}else toast('Reserva anulada, sesión devuelta al bono')}
+function act(x,id){const c=findC(id);if(!c)return;const R=roster(c).slice();
+  if(x==='reservar'){if(S.bonoG<=0){toast('Tu bono de grupo está agotado');return}R.push(ME);S.roster[id]=R;S.bonoG--;toast('Reservado: '+c.title+', '+c.h)}
+  if(x==='anular'){S.roster[id]=R.filter(n=>n!==ME);if(c.type==='personal')S.bonoP++;else S.bonoG++;const w=S.wait[id]||[];if(w.length&&c.type!=='personal'){const nx=w.shift();S.roster[id].push(nx);toast('Anulada. La plaza pasa a '+nx)}else toast('Anulada. Sesión devuelta al bono')}
   if(x==='esperar'){(S.wait[id]=S.wait[id]||[]).push(ME);toast('Estás en la lista de espera')}
   if(x==='salirw'){S.wait[id]=(S.wait[id]||[]).filter(n=>n!==ME);toast('Has salido de la lista de espera')}
-  if(x==='cancelar'){S.cancel[id]=1;toast('Clase cancelada: se avisará a '+R.length+' socios')}
+  if(x==='cancelar'){S.cancel[id]=1;toast('Clase cancelada: se avisará a '+R.length+' personas')}
   if(x==='reactivar'){delete S.cancel[id];toast('Clase reactivada')}
-  save();renderAll();
-}
-$('#abody').addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.role){S.role=t.dataset.role;aDay=DAYS[0];save();renderAll();return}
-  if(t.dataset.tab){tab=t.dataset.tab;pSel=null;renderArea();return}
-  if(t.dataset.atab){adTab=t.dataset.atab;renderArea();return}
+  save();renderAll()}
+const area=$('#area');
+area.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.role){S.role=t.dataset.role;view='inicio';aDay=DAYS[0];save();renderAll();scrollTo(0,0);return}
+  if(t.dataset.v){view=t.dataset.v;pSel=null;renderArea();scrollTo(0,0);return}
   if(t.dataset.ad){aDay=t.dataset.ad;pSel=null;renderArea();return}
   if(t.dataset.ps){pSel=t.dataset.ps;renderArea();return}
-  if(t.id==='pBook'&&pSel){const s=findC(pSel);if(S.bonoP<=0){toast('Tu bono personal está agotado');return}if(s.who===ME){toast('Ya tienes esa sesión');return}S.roster[pSel]=[ME];S.bonoP--;save();toast('Sesión personal confirmada: '+fmtD(s.date)+', '+s.h);pSel=null;renderAll();return}
-  if(t.dataset.x)act(t.dataset.x,t.dataset.id);
-});
-$('#abody').addEventListener('change',e=>{const i=e.target;if(i.dataset.att){const a=S.att[i.dataset.att]||[];S.att[i.dataset.att]=i.checked?a.concat(i.value):a.filter(n=>n!==i.value);save();renderArea()}});
-$('#abody').addEventListener('input',e=>{if(e.target.id==='qS'){q=e.target.value;renderArea();const i=$('#qS');i.focus();i.setSelectionRange(q.length,q.length)}});
-$('#abody').addEventListener('submit',e=>{if(e.target.id!=='fNew')return;e.preventDefault();const h=$('#nH').value,d=$('#nD').value,t=$('#nT').value,n=$('#nN').value.trim()||TYPES[t].n;if(!h)return;S.extra.push({id:d+'|'+h+'|X'+Date.now(),date:d,h,type:t,title:n,extra:1});save();aDay=d;adTab='agenda';toast('Clase publicada: '+fmtD(d)+', '+h);renderAll()});
-$('#bOut').addEventListener('click',()=>{S.role=null;save();renderArea()});
-$('#bReset').addEventListener('click',()=>{S=fresh();save();tab='clases';adTab='agenda';aDay=DAYS[0];renderAll();toast('Demostración reiniciada')});
+  if(t.id==='pBook'&&pSel){const s=findC(pSel);if(S.bonoP<=0){toast('Tu bono personal está agotado');return}S.roster[pSel]=[ME];S.bonoP--;save();toast('Sesión personal confirmada: '+fmtD(s.date)+', '+s.h);pSel=null;view='mis';renderAll();return}
+  if(t.id==='bOut'){S.role=null;save();renderArea();return}
+  if(t.id==='bReset'){const r=S.role;S=fresh();S.role=r;save();view='inicio';aDay=DAYS[0];renderAll();toast('Demostración reiniciada');return}
+  if(t.dataset.x)act(t.dataset.x,t.dataset.id)});
+area.addEventListener('change',e=>{const i=e.target;if(i.dataset.att){const a=S.att[i.dataset.att]||[];S.att[i.dataset.att]=i.checked?a.concat(i.value):a.filter(n=>n!==i.value);save();renderArea()}});
+area.addEventListener('input',e=>{if(e.target.id==='qS'){q=e.target.value;renderArea();const i=$('#qS');i.focus();i.setSelectionRange(q.length,q.length)}});
+area.addEventListener('submit',e=>{if(e.target.id!=='fNew')return;e.preventDefault();const h=$('#nH').value,d=$('#nD').value,t=$('#nT').value,n=$('#nN').value.trim()||TYPES[t].n;if(!h)return;S.extra.push({id:d+'|'+h+'|X'+Date.now(),date:d,h,type:t,title:n,extra:1});save();aDay=d;view='inicio';toast('Clase publicada: '+fmtD(d)+', '+h);renderAll()});
 
-function renderAll(){renderNext();renderPublic();renderArea()}
-function route(){const a=location.hash==='#mi-area';$('#area').hidden=!a;$('#site').hidden=a;if(a){renderArea();window.scrollTo(0,0)}}
-window.addEventListener('hashchange',route);
-drawRidges();const fitR=()=>$('#ridges').setAttribute('viewBox',innerWidth<700?'560 0 800 800':'0 0 1440 800');fitR();addEventListener('resize',fitR);renderAll();route();
+function renderAll(){renderNext();renderPublic();if(!area.hidden)renderArea()}
+function route(){const a=location.hash==='#mi-area';area.hidden=!a;$('#site').hidden=a;if(a){renderArea();scrollTo(0,0)}else{fit();topo(last/1000);drawProf()}}
+addEventListener('hashchange',route);
+renderAll();route();
 }
 </script>
 </body>
