@@ -295,11 +295,52 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#0b0c10;padding:14px 20px;border-radius:16px;font-weight:600;transition:.3s;z-index:95;max-width:calc(100% - 32px);box-shadow:0 20px 50px -10px rgba(0,0,0,.7);display:flex;gap:10px;align-items:center;pointer-events:none}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pea);flex:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* intro, glow, reveal */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;animation:iout .7s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+#intro .in{display:flex;align-items:center;gap:18px;font-family:Archivo;font-stretch:125%;font-weight:900;font-size:clamp(44px,8vw,96px);letter-spacing:.02em}
+#intro svg{width:1em;height:1em}
+#intro .stem{stroke-dasharray:40;stroke-dashoffset:40;animation:dr2 .5s ease-out .1s forwards}
+#intro .arm{stroke-dasharray:30;stroke-dashoffset:30;animation:dr2 .4s ease-out .45s forwards}
+#intro .pl{opacity:0;animation:pl .35s ease-out .8s forwards}
+#intro .tx span{display:inline-block;opacity:0;transform:translateY(30%);animation:wu .5s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes dr2{to{stroke-dashoffset:0}}
+@keyframes pl{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes iout{to{transform:translateY(-100%);visibility:hidden}}
+.w{display:inline-block;animation:wu .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes wu{from{opacity:0;transform:translateY(35%)}to{opacity:1;transform:none}}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(255,159,122,.10),transparent 65%);transform:translate3d(-999px,-999px,0);transition:opacity .3s}
+@media(pointer:coarse){#glow{display:none}}
+.port img{position:absolute;left:50%;top:42%;width:min(64%,340px);aspect-ratio:1;border-radius:50%;object-fit:cover;transform:translate(-50%,-50%);filter:grayscale(1) contrast(1.06);transition:filter .7s,transform .7s;box-shadow:0 0 0 8px rgba(255,255,255,.12),0 30px 60px -20px rgba(5,10,60,.8)}
+.port:hover img{filter:none;transform:translate(-50%,-50%) scale(1.04)}
+.port.has .tag2{display:none}
+.port.has #portrait circle{display:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* login */
+.lg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.lform{padding:28px;border-radius:28px;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px)}
+.lform .err{color:#ff9b8a;font-size:14px;min-height:20px}
+.creds2{display:grid;gap:10px;margin-top:14px}
+.cred{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--bg3);border:1px solid var(--line);text-align:left;width:100%}
+.cred .grow{flex:1;min-width:0}
+.cred small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.cred .go{color:var(--pea);font-weight:600;font-size:14px;white-space:nowrap}
+@media(max-width:760px){.lg2{grid-template-columns:minmax(0,1fr)}}
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(5,6,9,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.mbox{width:min(560px,100%);border-radius:30px;background:var(--bg2);border:1px solid var(--line);padding:30px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8);animation:wu .5s cubic-bezier(.2,.7,.2,1)}
+.mbox ol{margin:18px 0 24px;padding-left:22px;display:grid;gap:10px;color:#c9c8cf}
+.mbox ol b{color:var(--ink)}
+/* pass */
+.pass{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.pass svg{width:132px;height:132px;border-radius:16px;background:#efece6;padding:8px}
+@media(max-width:480px){.pass{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut)}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="in"><svg viewBox="0 0 48 48"><path class="stem" d="M14 5v38" stroke="#efece6" stroke-width="6.5" fill="none"/><path class="arm" d="M14 9h26M14 24h18" stroke="#efece6" stroke-width="3" fill="none"/><rect class="pl" x="36" y="2.5" width="5.5" height="13" rx="1.5" fill="#FF9F7A"/><rect class="pl" x="28.5" y="18" width="5.5" height="12" rx="1.5" fill="#FF9F7A"/></svg><span class="tx"><span style="animation-delay:.55s">F</span><span style="animation-delay:.62s">O</span><span style="animation-delay:.69s">R</span><span style="animation-delay:.76s">J</span><span style="animation-delay:.83s">A</span></span></div></div>
+<div id="glow" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="lg" viewBox="0 0 48 48"><path d="M14 5v38" stroke="currentColor" stroke-width="6.5"/><path d="M14 9h26M14 24h18" stroke="currentColor" stroke-width="3"/><rect x="36" y="2.5" width="5.5" height="13" rx="1.5" fill="#FF9F7A"/><rect x="28.5" y="18" width="5.5" height="12" rx="1.5" fill="#FF9F7A"/></symbol>
   <symbol id="ar" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -308,7 +349,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 <div id="site">
 <div class="navw"><div class="nav">
   <a class="logo" href="#inicio" aria-label="FORJA, inicio"><svg><use href="#lg"/></svg>FORJA</a>
-  <nav aria-label="Secciones"><a href="#entrenar">Entrenar</a><a href="#metodo">Método</a><a href="#horario">Horario</a><a href="#juanjo">Juanjo</a><a href="#tarifas">Tarifas</a><a href="#estudio">Estudio</a></nav>
+  <nav aria-label="Secciones"><a href="#entrenar">Entrenar</a><a href="#metodo">Método</a><a href="#horario">Horario</a><a href="#fundador">El fundador</a><a href="#tarifas">Tarifas</a><a href="#estudio">Estudio</a></nav>
   <a class="btn pea sm" href="#mi-area">Mi área</a>
 </div></div>
 
@@ -330,24 +371,24 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="band" id="entrenar"><div class="wrap">
-  <div class="shead rv"><h2>Cuatro formas de forjarte</h2><p class="lead">Empiezas con una valoración y eliges cómo entrenar. Lo normal es combinar: fuerza en grupo entre semana, Pilates para la espalda y una sesión personal al mes para revisar el plan.</p></div>
+  <div class="shead rv"><h2>Cuatro formas de forjarte</h2><p class="lead">Empiezas con una valoración y eliges cómo entrenar. Lo normal es combinar: funcional compartido entre semana, Pilates para la espalda y una sesión personal al mes para revisar el plan.</p></div>
   <div class="cards">
     <article class="dc c1" style="--i:0">
       <div><span class="no">Entrenamiento personal</span><h3>50 minutos solo para ti.</h3><p class="x">Una sesión diseñada para tu objetivo: ganar fuerza, perder grasa, volver de una lesión o preparar una carrera. Sin tiempos muertos.</p>
       <ul><li>Valoración de movimiento y composición corporal</li><li>Programa propio que se revisa cada 6 semanas</li><li>Pautas de nutrición incluidas</li></ul>
-      <div class="meta"><span class="pill">50 min</span><span class="pill">1 a 1</span></div></div>
+      <div class="meta"><span class="pill">50 min</span><span class="pill">1 a 1</span><span class="pill">Desde 180 € · 8 sesiones</span></div></div>
       <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><circle cx="220" cy="200" r="150" fill="none" stroke="#2a2c37" stroke-width="22"/><circle cx="220" cy="200" r="150" fill="none" stroke="#FF9F7A" stroke-width="22" stroke-linecap="round" class="dial" transform="rotate(-90 220 200)"/><text x="220" y="222" text-anchor="middle" fill="#efece6" font-family="Archivo" font-stretch="125%" font-weight="900" font-size="104">50′</text><text x="220" y="266" text-anchor="middle" fill="#9c9ca6" font-family="Inter" font-size="18">de cada hora, para ti</text></svg></div>
     </article>
     <article class="dc c2" style="--i:1">
-      <div><span class="no">Fuerza en grupo</span><h3>Ocho personas. Ni una más.</h3><p class="x">Barra, mancuernas y kettlebells con la técnica vigilada en cada serie. Compartes la energía del grupo; cada uno lleva sus propias cargas.</p>
+      <div><span class="no">Entrenamiento funcional compartido</span><h3>Ocho personas. Ni una más.</h3><p class="x">Fuerza y funcional con barra, mancuernas y kettlebells, con la técnica vigilada en cada serie. Compartes la energía del grupo; cada uno lleva sus propias cargas.</p>
       <ul><li>Bloques de 6 semanas con progresión</li><li>Tren inferior, empuje y tracción, cuerpo completo</li><li>Desde cero, sin experiencia previa</li></ul>
-      <div class="meta"><span class="pill">55 min</span><span class="pill">Máximo 8</span></div></div>
+      <div class="meta"><span class="pill">55 min</span><span class="pill">Máximo 8</span><span class="pill">150 € al mes</span></div></div>
       <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><g id="eight"></g><g class="lift"><path d="M40 170h360" stroke="#fff" stroke-width="9" stroke-linecap="round"/><rect x="58" y="110" width="30" height="120" rx="7" fill="#FF9F7A"/><rect x="352" y="110" width="30" height="120" rx="7" fill="#FF9F7A"/><rect x="92" y="128" width="18" height="84" rx="5" fill="#fff"/><rect x="330" y="128" width="18" height="84" rx="5" fill="#fff"/></g></svg></div>
     </article>
     <article class="dc c3" style="--i:2">
       <div><span class="no">Pilates</span><h3>Control, respiración y un core que lo sostiene todo.</h3><p class="x">Clases por niveles con progresiones para espalda sana y movilidad. El complemento natural a la fuerza.</p>
       <ul><li>Nivel inicial y nivel II</li><li>Espalda sana, core y movilidad</li><li>Grupos de 8 como máximo</li></ul>
-      <div class="meta"><span class="pill">50 min</span><span class="pill">Máximo 8</span></div></div>
+      <div class="meta"><span class="pill">50 min</span><span class="pill">Máximo 8</span><span class="pill">200 € · 8 clases</span></div></div>
       <div class="vis"><svg viewBox="0 0 440 400" aria-hidden="true"><circle class="breathe" cx="220" cy="200" r="170" fill="none" stroke="#1a0e08" stroke-width="2" opacity=".5"/><circle class="breathe b2" cx="220" cy="200" r="128" fill="none" stroke="#1a0e08" stroke-width="2"/><circle class="breathe b3" cx="220" cy="200" r="86" fill="#1a0e08" opacity=".9"/><text x="220" y="206" text-anchor="middle" fill="#FF9F7A" font-family="Inter" font-weight="600" font-size="18">inspira · exhala</text></svg></div>
     </article>
     <article class="dc c4" style="--i:3">
@@ -360,10 +401,10 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap nums rv">
-  <div><b>50<small>min</small></b><span>por sesión personal, sin relleno</span></div>
-  <div><b>8</b><span>personas como máximo en cada clase</span></div>
-  <div><b>3<small>años+</small></b><span>de experiencia como nutricionista</span></div>
-  <div><b>4</b><span>titulaciones en un mismo entrenador</span></div>
+  <div><b><span class="cnt" data-to="50">50</span><small>min</small></b><span>por sesión personal, sin relleno</span></div>
+  <div><b><span class="cnt" data-to="8">8</span></b><span>personas como máximo en cada clase</span></div>
+  <div><b><span class="cnt" data-to="3">3</span><small>años+</small></b><span>de experiencia como nutricionista</span></div>
+  <div><b><span class="cnt" data-to="4">4</span></b><span>titulaciones en un mismo entrenador</span></div>
 </div></section>
 
 <section class="band route" id="metodo"><div class="wrap">
@@ -375,17 +416,17 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 <section class="band" id="horario"><div class="wrap">
   <div class="shead rv"><h2>Esta semana en FORJA</h2><p class="lead">Plazas en directo. Elige día, mira lo que queda libre y reserva desde tu área en un toque.</p></div>
   <div class="sbar"><div class="days" id="pdays" role="group" aria-label="Día"></div>
-  <div class="seg" id="pfilt"><button data-f="todo" aria-pressed="true">Todo</button><button data-f="fuerza" aria-pressed="false"><i class="dot"></i>Fuerza</button><button data-f="pilates" aria-pressed="false"><i class="dot t-pilates"></i>Pilates</button></div></div>
+  <div class="seg" id="pfilt"><button data-f="todo" aria-pressed="true">Todo</button><button data-f="fuerza" aria-pressed="false"><i class="dot"></i>Funcional</button><button data-f="pilates" aria-pressed="false"><i class="dot t-pilates"></i>Pilates</button></div></div>
   <div class="rows" id="pslots"></div>
   <p class="note">Ocupación simulada para la demostración.</p>
 </div></section>
 
-<section class="band" id="juanjo" style="padding-top:0"><div class="wrap coach">
-  <div class="port rv"><svg id="portrait" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="tag2 gl">Retrato pendiente de la sesión de fotos</div></div>
+<section class="band" id="fundador" style="padding-top:0"><div class="wrap coach">
+  <div class="port rv" id="port"><svg id="portrait" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><img id="jjPhoto" src="assets/fundador.jpg" alt="El fundador y entrenador de FORJA" onload="this.parentNode.classList.add('has');window.JJ=1" onerror="this.remove()"><div class="tag2 gl">Retrato pendiente de la sesión de fotos</div></div>
   <div class="rv">
     <p class="eb">Fundador y entrenador</p>
-    <h2>Juan José González</h2>
-    <p class="lead" style="margin-top:22px">Juanjo ha reunido en un solo sitio todo lo que ha estudiado: la ciencia del ejercicio, el trabajo individual, el control del Pilates y la nutrición. Lleva más de tres años como nutricionista, también en el fútbol. En FORJA quien te valora es quien te entrena.</p>
+    <h2>El fundador</h2>
+    <p class="lead" style="margin-top:22px">Ha reunido en un solo sitio todo lo que ha estudiado: la ciencia del ejercicio, el trabajo individual, el control del Pilates y la nutrición. Lleva más de tres años como nutricionista, también en el fútbol. En FORJA quien te valora es quien te entrena.</p>
     <ul class="creds" id="creds"></ul>
   </div>
 </div></section>
@@ -393,11 +434,11 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 <section class="band" id="tarifas" style="padding-top:0"><div class="wrap">
   <div class="shead rv"><h2>Tarifas claras</h2><p class="lead">Sin matrícula ni permanencia. Todas incluyen la valoración inicial y el acceso al área personal para reservar.</p></div>
   <div class="plans">
-    <div class="plan"><h3>Pilates</h3><p class="pr">85 € <small>al mes</small></p><ul><li>2 clases por semana</li><li>Nivel inicial o nivel II</li><li>Reserva y anulación online</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
-    <div class="plan hl"><span class="bd">El más elegido</span><h3>Fuerza</h3><p class="pr">79 € <small>al mes</small></p><ul><li>2 clases por semana en grupo de 8</li><li>Bloques de 6 semanas con medición</li><li>Pasa a 3 días por 99 €</li></ul><a class="btn ink" href="#mi-area">Empezar</a></div>
-    <div class="plan"><h3>Personal</h3><p class="pr">55 € <small>la sesión</small></p><ul><li>50 minutos, 1 a 1</li><li>Bono de 4 sesiones por 200 €</li><li>Primera consulta de nutrición: 60 €</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
+    <div class="plan"><h3>Funcional compartido</h3><p class="pr"><span class="cnt" data-to="150">150</span> € <small>al mes</small></p><ul><li>Grupos de 8 personas como máximo</li><li>Fuerza y funcional por bloques de 6 semanas</li><li>Reserva y anulación desde la app</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
+    <div class="plan hl"><span class="bd">Lo más completo</span><h3>Entrenamiento personal</h3><p class="pr"><small style="display:block;margin-bottom:6px">desde</small><span class="cnt" data-to="180">180</span> € <small>al mes</small></p><ul><li>Bono de 8 sesiones de 50 minutos al mes</li><li>Programa propio y revisión cada 6 semanas</li><li>Pautas de nutrición incluidas</li></ul><a class="btn ink" href="#mi-area">Empezar</a></div>
+    <div class="plan"><h3>Pilates</h3><p class="pr"><span class="cnt" data-to="200">200</span> € <small>al mes</small></p><ul><li>Bono de 8 clases al mes</li><li>Nivel inicial o nivel II, máximo 8 personas</li><li>Espalda sana, core y movilidad</li></ul><a class="btn" href="#mi-area">Empezar</a></div>
   </div>
-  <p class="note">Precios de ejemplo para la propuesta: se ajustarán antes de abrir.</p>
+  <p class="note">Sin matrícula. La consulta de nutrición y otras modalidades, a consultar.</p>
 </div></section>
 
 <section class="band" id="estudio" style="padding-top:0"><div class="wrap place">
@@ -432,8 +473,8 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
   <div class="g">
     <div><a class="logo" href="#inicio" style="color:var(--ink)"><svg><use href="#lg"/></svg>FORJA</a><p style="margin-top:14px;max-width:34ch">Estudio de entrenamiento en Monte Carmelo, Madrid. Contacto y redes: próximamente.</p></div>
     <div><h4>Entrenar</h4><a href="#entrenar">Personal</a><a href="#entrenar">Fuerza en grupo</a><a href="#entrenar">Pilates</a><a href="#entrenar">Nutrición</a></div>
-    <div><h4>Estudio</h4><a href="#metodo">Método</a><a href="#juanjo">Juanjo</a><a href="#tarifas">Tarifas</a><a href="#estudio">Horario y zona</a></div>
-    <div><h4>Socios</h4><a href="#mi-area">Mi área</a><a href="#horario">Horario de clases</a><a href="#dudas">Dudas</a></div>
+    <div><h4>Estudio</h4><a href="#metodo">Método</a><a href="#fundador">El fundador</a><a href="#tarifas">Tarifas</a><a href="#estudio">Horario y zona</a></div>
+    <div><h4>Socios</h4><a href="#mi-area">Mi área</a><a href="#demo">Acceso demo del estudio</a><a href="#horario">Horario de clases</a><a href="#dudas">Dudas</a></div>
   </div>
   <div class="big" aria-hidden="true">FORJA</div>
 </footer>
@@ -445,14 +486,15 @@ td{padding:14px 10px;border-bottom:1px solid var(--line)}
 <script>
 {
 /* ---------- data ---------- */
-const TYPES={fuerza:{n:'Fuerza en grupo',cap:8,dur:55},pilates:{n:'Pilates',cap:8,dur:50},personal:{n:'Sesión personal',cap:1,dur:50}};
-const TITLES={F1:'Fuerza · tren inferior',F2:'Fuerza · empuje y tracción',F3:'Fuerza · cuerpo completo',F4:'Fuerza · iniciación',P1:'Pilates · core y movilidad',P2:'Pilates · espalda sana',P3:'Pilates · nivel II'};
+const TYPES={fuerza:{n:'Funcional compartido',cap:8,dur:55},pilates:{n:'Pilates',cap:8,dur:50},personal:{n:'Sesión personal',cap:1,dur:50}};
+const TITLES={F1:'Funcional · tren inferior',F2:'Funcional · empuje y tracción',F3:'Funcional · cuerpo completo',F4:'Funcional · iniciación',P1:'Pilates · core y movilidad',P2:'Pilates · espalda sana',P3:'Pilates · nivel II'};
 const A=[['07:00','F3'],['09:30','P2'],['13:30','F1'],['18:00','P1'],['19:00','F2'],['20:00','F1'],['21:00','P3']];
 const B=[['07:00','F2'],['10:00','P1'],['14:00','F3'],['18:30','F4'],['19:30','P3'],['20:30','F2']];
 const WEEK={1:A,2:B,3:A.map(([h,c])=>[h,c==='F1'?'F3':c]),4:B,5:[['07:00','F1'],['09:30','P2'],['13:30','F3'],['18:00','F2'],['19:00','P1']],6:[['10:00','F3'],['11:00','P1'],['12:00','F4']]};
 const PH={1:['08:00','11:00','12:00','16:00','17:00'],2:['08:00','11:00','12:00','16:00','17:00'],3:['08:00','11:00','12:00','16:00','17:00'],4:['08:00','11:00','12:00','16:00','17:00'],5:['08:00','11:00','12:00','16:00'],6:['09:00']};
 const NAMES=['Carlos R.','Marta G.','Andrés P.','Elena S.','Javier L.','Paula T.','Sergio F.','Nuria B.','Diego A.','Irene C.','Pablo V.','Carmen D.','Álvaro N.','Sara H.','Rubén O.','Laura M.','Hugo E.','Beatriz Q.'];
 const ME='Lucía M.';
+const PLANS=[['Funcional compartido',150],['Personal · 8 sesiones',180],['Pilates · 8 clases',200],['Funcional + Pilates',350]];
 const DN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ML=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -464,7 +506,7 @@ const DAYS=Array.from({length:14},(_,i)=>{const d=new Date(today);d.setDate(d.ge
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const rnd=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
 const KEY='forja_demo_v1';
-const fresh=()=>({role:null,roster:{},cancel:{},extra:[],att:{},wait:{},bonoG:7,bonoP:3});
+const fresh=()=>({role:null,roster:{},cancel:{},extra:[],att:{},wait:{},bonoG:5,bonoP:6,tour:0});
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(fresh(),JSON.parse(r))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -509,7 +551,7 @@ const hio=new IntersectionObserver(es=>{vis=es[0].isIntersecting});hio.observe(h
 if(!RM)requestAnimationFrame(loop);
 
 /* ---------- marquee + visuals ---------- */
-const MQ=['Entrenamiento personal','Fuerza en grupo','Pilates','Nutrición','Monte Carmelo','Máximo 8 personas'];
+const MQ=['Entrenamiento personal','Funcional compartido','Pilates','Nutrición','Monte Carmelo','Máximo 8 personas'];
 $('#mq').innerHTML=[...MQ,...MQ].map(t=>'<span>'+t+'<i></i></span>').join('');
 $('#eight').innerHTML=Array.from({length:8},(_,i)=>{const x=60+i*42,o=i<6?1:.3;return'<circle cx="'+(x+12)+'" cy="300" r="13" fill="#fff" opacity="'+o+'"/><path d="M'+x+' 345q12-26 24 0" stroke="#fff" stroke-width="8" fill="none" opacity="'+o+'" stroke-linecap="round"/>'}).join('')+'<text x="220" y="388" text-anchor="middle" fill="#fff" opacity=".75" font-family="Inter" font-size="16">6 de 8 plazas ocupadas</text>';
 (function(){let o='<circle cx="220" cy="190" r="170" fill="#e2ded6"/>';const parts=[[.4,'#3D5BFF','Proteína'],[.3,'#FF9F7A','Hidratos'],[.3,'#0b0c10','Verdura']];let a0=-Math.PI/2;parts.forEach(([p,c,l])=>{const a1=a0+p*Math.PI*2,r=132,x0=220+r*Math.cos(a0),y0=190+r*Math.sin(a0),x1=220+r*Math.cos(a1),y1=190+r*Math.sin(a1);o+='<path d="M220 190L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+r+' '+r+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'Z" fill="'+c+'" stroke="#e2ded6" stroke-width="7"/>';const am=(a0+a1)/2;o+='<text x="'+(220+78*Math.cos(am)).toFixed(1)+'" y="'+(196+78*Math.sin(am)).toFixed(1)+'" text-anchor="middle" fill="'+(c==='#FF9F7A'?'#1a0e08':'#fff')+'" font-family="Inter" font-weight="600" font-size="16">'+l+'</text>';a0=a1});o+='<text x="220" y="392" text-anchor="middle" fill="#55555e" font-family="Inter" font-size="15">Reparto orientativo, se ajusta a cada persona</text>';$('#plate').innerHTML=o})();
@@ -539,15 +581,15 @@ function renderPublic(){
   $('#pdays').innerHTML=dayBtns(pDay,'data-d');
   const list=classesOn(pDay).filter(c=>pF==='todo'||c.type===pF);
   $('#pslots').innerHTML=list.length?list.map(c=>{const n=roster(c).length,cap=TYPES[c.type].cap,past=isPast(c),off=S.cancel[c.id];
-    return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">Con Juanjo · sala '+(c.type==='pilates'?'de Pilates':'de fuerza')+'</p></div>'+(off?'<small style="color:var(--mut)">Cancelada</small>':segs(n,cap,c.type))+'<div class="act">'+(past?'<small style="color:var(--mut)">Terminada</small>':off?'':'<a class="btn sm" href="#mi-area">'+(n<cap?'Reservar':'Lista de espera')+'</a>')+'</div></div>'}).join(''):'<div class="empty">Domingo: el estudio descansa. Vuelve el lunes a las 7:00.</div>'}
+    return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">Con el fundador · sala '+(c.type==='pilates'?'de Pilates':'de fuerza')+'</p></div>'+(off?'<small style="color:var(--mut)">Cancelada</small>':segs(n,cap,c.type))+'<div class="act">'+(past?'<small style="color:var(--mut)">Terminada</small>':off?'':'<a class="btn sm" href="#mi-area">'+(n<cap?'Reservar':'Lista de espera')+'</a>')+'</div></div>'}).join(''):'<div class="empty">Domingo: el estudio descansa. Vuelve el lunes a las 7:00.</div>'}
 $('#pdays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){pDay=b.dataset.d;renderPublic()}});
 $('#pfilt').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;pF=b.dataset.f;document.querySelectorAll('#pfilt button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPublic()});
 
 /* ---------- coach, map, final ---------- */
 $('#creds').innerHTML=[['Titulado en actividad física y deporte',''],['Titulado en entrenamiento personal',''],['Titulado en Pilates',''],['Titulado en dietética','Más de 3 años como nutricionista']].map(([c,s],i)=>'<li><span>0'+(i+1)+'</span><div>'+c+(s?'<small>'+s+'</small>':'')+'</div></li>').join('');
 (function(){const r=rnd(9);let o='<defs><radialGradient id="pgr" cx=".65" cy=".35" r=".85"><stop offset="0" stop-color="#5a74ff"/><stop offset="1" stop-color="#1b2aa0"/></radialGradient><radialGradient id="emb" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#FF9F7A" stop-opacity=".55"/><stop offset="1" stop-color="#FF9F7A" stop-opacity="0"/></radialGradient></defs><rect width="400" height="500" fill="url(#pgr)"/><rect width="400" height="500" fill="url(#emb)"/>';
-  for(let i=0;i<22;i++){o+='<ellipse cx="'+(262+r()*14).toFixed(1)+'" cy="'+(170+r()*14).toFixed(1)+'" rx="'+(18+i*17)+'" ry="'+(13+i*13)+'" fill="none" stroke="rgba(255,255,255,'+(.32-i*.012).toFixed(3)+')" stroke-width="1.2" transform="rotate('+(-22+i*1.3)+' 262 170)"/>'}
-  o+='<circle cx="262" cy="170" r="9" fill="#FF9F7A"/><text x="28" y="410" fill="#fff" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="170" letter-spacing="-8">JJ</text>';$('#portrait').innerHTML=o})();
+  for(let i=0;i<22;i++){o+='<ellipse cx="'+(200+r()*10).toFixed(1)+'" cy="'+(210+r()*10).toFixed(1)+'" rx="'+(18+i*17)+'" ry="'+(13+i*13)+'" fill="none" stroke="rgba(255,255,255,'+(.32-i*.012).toFixed(3)+')" stroke-width="1.2" transform="rotate('+(-22+i*1.3)+' 200 210)"/>'}
+  o+='<circle cx="200" cy="210" r="9" fill="#FF9F7A"/><text x="28" y="410" fill="#fff" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="150" letter-spacing="-6">F</text>';$('#portrait').innerHTML=o})();
 (function(){let o='<rect width="640" height="480" fill="#121319"/>';const r=rnd(11);for(let i=0;i<14;i++){o+='<path d="M-20 '+(30+i*34)+' C160 '+(i*36+r()*40).toFixed(0)+' 420 '+(60+i*33-r()*40).toFixed(0)+' 660 '+(20+i*35)+'" fill="none" stroke="rgba(61,91,255,.22)" stroke-width="1"/>'}
   o+='<path d="M95 0 C125 130 80 280 150 480" stroke="#262833" stroke-width="12" fill="none"/><text x="160" y="40" fill="#6b6c78" font-family="Inter" font-size="14">M-607</text><path d="M0 370 C220 330 420 400 640 350" stroke="#262833" stroke-width="12" fill="none"/><text x="480" y="345" fill="#6b6c78" font-family="Inter" font-size="14">M-40</text><path d="M390 0 C400 150 430 220 480 480" stroke="#262833" stroke-width="7" fill="none"/>';
   [['Montecarmelo',330,205,1],['Las Tablas',525,160,0],['Mirasierra',180,270,0],['Tres Olivos',430,295,0],['Fuencarral',300,430,0]].forEach(([n,x,y,me])=>{o+=me?'<circle cx="'+x+'" cy="'+y+'" r="60" fill="rgba(255,159,122,.10)"/><circle cx="'+x+'" cy="'+y+'" r="34" fill="rgba(255,159,122,.22)"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="#FF9F7A" stroke="#0b0c10" stroke-width="4"/><text x="'+(x+24)+'" y="'+(y-18)+'" fill="#efece6" font-family="Archivo" font-weight="900" font-stretch="125%" font-size="24" style="paint-order:stroke;stroke:#121319;stroke-width:6px">FORJA</text><text x="'+(x+24)+'" y="'+(y+6)+'" fill="#c9c8cf" font-family="Inter" font-size="15" style="paint-order:stroke;stroke:#121319;stroke-width:5px">'+n+'</text>':'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#6b6c78"/><text x="'+(x+10)+'" y="'+(y+5)+'" fill="#8b8c98" font-family="Inter" font-size="14" style="paint-order:stroke;stroke:#121319;stroke-width:4px">'+n+'</text>'});
@@ -558,45 +600,51 @@ $('#creds').innerHTML=[['Titulado en actividad física y deporte',''],['Titulado
 const IC={home:'<path d="M3 10l7-6 7 6v7H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',cal:'<rect x="3" y="4" width="14" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h14M7 2v4M13 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',one:'<circle cx="10" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 17c1-4 3.5-5.5 6-5.5s5 1.5 6 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',list:'<path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="3.5" cy="5" r="1.2" fill="currentColor"/><circle cx="3.5" cy="10" r="1.2" fill="currentColor"/><circle cx="3.5" cy="15" r="1.2" fill="currentColor"/>',plus:'<path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',users:'<circle cx="7" cy="7" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="14" cy="8" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 16c.8-3 2.6-4.3 5-4.3s4.2 1.3 5 4.3M12.5 12c2.6-.4 4.4.8 5.2 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',out:'<path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'};
 const ico=k=>'<svg viewBox="0 0 20 20" aria-hidden="true">'+IC[k]+'</svg>';
 let view='inicio',aDay=DAYS[0],pSel=null,q='';
+const DEMO=[{e:'fundador@forja.demo',n:'El fundador · administración',role:'admin'},{e:'lucia@forja.demo',n:'Lucía · socia',role:'socio'}];
+const avatar=r=>r==='admin'?(window.JJ?'<img src="assets/fundador.jpg" alt="">':'F'):'LM';
+function login(role){S.role=role;view='inicio';aDay=DAYS[0];save();if(location.hash!=='#mi-area'&&location.hash!=='#demo')location.hash='mi-area';renderAll();scrollTo(0,0)}
 const myClasses=()=>{const out=[];for(const d of DAYS)for(const c of classesOn(d).concat(personal(d)))if((S.roster[c.id]||[]).includes(ME))out.push(c);return out.sort((a,b)=>at(a)-at(b))};
+const qr=seed=>{const r=rnd(hash(seed)),N=21,c=6;let o='<svg viewBox="0 0 '+N*c+' '+N*c+'" aria-label="Código de acceso de ejemplo">';const fin=(x,y)=>'<rect x="'+x*c+'" y="'+y*c+'" width="'+7*c+'" height="'+7*c+'" fill="#0b0c10"/><rect x="'+(x+1)*c+'" y="'+(y+1)*c+'" width="'+5*c+'" height="'+5*c+'" fill="#efece6"/><rect x="'+(x+2)*c+'" y="'+(y+2)*c+'" width="'+3*c+'" height="'+3*c+'" fill="#0b0c10"/>';for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(r()<.48)o+='<rect x="'+x*c+'" y="'+y*c+'" width="'+c+'" height="'+c+'" fill="#0b0c10"/>'}return o+fin(0,0)+fin(14,0)+fin(0,14)+'</svg>'};
 const ring=(v,t,col,lab)=>{const C=2*Math.PI*46;return'<div class="ring"><svg viewBox="0 0 116 116"><circle cx="58" cy="58" r="46" fill="none" stroke="#2a2c37" stroke-width="12"/><circle cx="58" cy="58" r="46" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(C*v/t).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 58 58)"/><text x="58" y="66" text-anchor="middle" fill="#efece6" font-family="Archivo" font-stretch="115%" font-weight="850" font-size="24">'+v+'/'+t+'</text></svg><span>'+lab+'</span></div>'};
 function shell(items,body){const isA=S.role==='admin';
-  return'<div class="app"><aside class="side"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg><span>FORJA</span></a><div class="me"><div class="av'+(isA?' c':'')+'">'+(isA?'JJ':'LM')+'</div><div><b>'+(isA?'Juanjo':ME)+'</b><small>'+(isA?'Administración':'Socia · Fuerza + Pilates')+'</small></div></div><nav class="snav">'+items.map(([k,t,i])=>'<button type="button" data-v="'+k+'" aria-current="'+(view===k)+'" title="'+t+'">'+ico(i)+'<span>'+t+'</span></button>').join('')+'</nav><div class="sfoot"><p class="demo">Modo demostración: los datos se guardan solo en este navegador.</p><button class="btn sm" type="button" id="bReset">Reiniciar demo</button><button class="btn sm" type="button" id="bOut" title="Salir">'+ico('out')+'<span>Salir</span></button></div></aside><div class="amain">'+body+'</div></div>'}
+  return'<div class="app"><aside class="side"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg><span>FORJA</span></a><div class="me"><div class="av'+(isA?' c':'')+'">'+avatar(S.role)+'</div><div><b>'+(isA?'El fundador':ME)+'</b><small>'+(isA?'Administración':'Socia · Funcional + Pilates')+'</small></div></div><nav class="snav">'+items.map(([k,t,i])=>'<button type="button" data-v="'+k+'" aria-current="'+(view===k)+'" title="'+t+'">'+ico(i)+'<span>'+t+'</span></button>').join('')+'</nav><div class="sfoot"><p class="demo">Modo demostración: los datos se guardan solo en este navegador.</p><button class="btn sm" type="button" id="bSwitch">Ver como '+(isA?'socia':'fundador')+'</button><button class="btn sm" type="button" id="bReset">Reiniciar demo</button><button class="btn sm" type="button" id="bOut" title="Salir">'+ico('out')+'<span>Salir</span></button></div></aside><div class="amain">'+body+'</div></div>'+(isA&&!S.tour?'<div class="modal" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="mbox"><div class="av c" style="width:56px;height:56px">'+avatar('admin')+'</div><h2 id="tT" style="font-size:clamp(28px,4vw,40px);margin-top:18px">Bienvenido a tu estudio</h2><p class="lead" style="margin-top:10px">Así se vería FORJA por dentro. Pruébalo todo: es una demostración y puedes reiniciarla cuando quieras.</p><ol><li><b>Agenda:</b> ocupación de la semana, clases del día y pase de lista.</li><li><b>Nueva clase:</b> publica una clase y aparece al momento en la web.</li><li><b>Socios:</b> planes, bonos e ingresos del mes.</li><li><b>Ver como socia:</b> cambia de lado y reserva como lo haría un cliente.</li></ol><button class="btn pea" type="button" id="bTour">Empezar</button></div></div>':'')}
 function classRow(c){
   const R=roster(c),n=R.length,cap=TYPES[c.type].cap,mine=R.includes(ME),past=isPast(c),off=S.cancel[c.id],w=S.wait[c.id]||[];let a;
   if(off)a='<span class="badge r">Cancelada</span>';else if(past)a='<small style="color:var(--mut)">Terminada</small>';
   else if(mine)a='<button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button>';
   else if(n<cap)a='<button class="btn pea sm" data-x="reservar" data-id="'+c.id+'">Reservar</button>';
   else a=w.includes(ME)?'<button class="btn sm" data-x="salirw" data-id="'+c.id+'">En espera · '+(w.indexOf(ME)+1)+'º</button>':'<button class="btn sm" data-x="esperar" data-id="'+c.id+'">Lista de espera</button>';
-  return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">'+(mine?'<span class="badge">Tienes plaza</span>':'Con Juanjo')+'</p></div>'+segs(n,cap,c.type)+'<div class="act">'+a+'</div></div>'}
+  return'<div class="row t-'+c.type+(past?' past':'')+(off?' can':'')+'"><div class="h">'+c.h+'<small>'+TYPES[c.type].dur+' min</small></div><div><p class="n"><i class="dot"></i>'+esc(c.title)+'</p><p class="s">'+(mine?'<span class="badge">Tienes plaza</span>':'Con el fundador')+'</p></div>'+segs(n,cap,c.type)+'<div class="act">'+a+'</div></div>'}
 function renderArea(){const el=$('#area');
-  if(!S.role){el.innerHTML='<div class="login"><div class="box"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg>FORJA</a><h1 style="font-size:clamp(36px,5vw,64px);margin-top:36px">Entra a tu área</h1><p class="lead" style="margin-top:14px">Demostración: elige si quieres verla como socia o como el estudio.</p><div class="opts"><button class="opt" data-role="socio" type="button"><div class="av">LM</div><h3>Soy socia</h3><p>Reserva fuerza y Pilates, pide sesiones personales, mira tus bonos y anula si lo necesitas.</p><span class="go">Entrar como socia <svg><use href="#ar"/></svg></span></button><button class="opt" data-role="admin" type="button"><div class="av c">JJ</div><h3>Soy el estudio</h3><p>Agenda del día, ocupación de la semana, pase de lista, cancelar o crear clases y fichas de socios.</p><span class="go">Entrar como administrador <svg><use href="#ar"/></svg></span></button></div><p style="margin-top:26px"><a href="#inicio" style="color:var(--mut)">← Volver a la web</a></p></div></div>';return}
+  if(!S.role){el.innerHTML='<div class="login"><div class="box"><a class="logo" href="#inicio"><svg><use href="#lg"/></svg>FORJA</a><h1 style="font-size:clamp(36px,5vw,64px);margin-top:36px">Entra a tu área</h1><p class="lead" style="margin-top:14px">Reservas, bonos y agenda del estudio en un solo sitio.</p><div class="lg2"><form class="lform form" id="fLogin" novalidate><label for="lE">Correo<input id="lE" type="email" autocomplete="username" placeholder="tu@correo.com" required></label><label for="lP">Contraseña<input id="lP" type="password" autocomplete="current-password" placeholder="••••••" required></label><p class="err" id="lErr" role="alert"></p><button class="btn pea" type="submit">Entrar <svg class="ar"><use href="#ar"/></svg></button></form><div class="lform"><h3>Accesos de demostración</h3><p style="color:var(--mut);margin-top:6px;font-size:15px">Toca uno para rellenar y entrar. Contraseña de ambos: <b style="color:var(--ink)">forja</b></p><div class="creds2">'+DEMO.map(d=>'<button class="cred" type="button" data-demo="'+d.e+'"><div class="av'+(d.role==='admin'?' c':'')+'">'+avatar(d.role)+'</div><div class="grow"><b>'+d.n+'</b><small>'+d.e+'</small></div><span class="go">Entrar →</span></button>').join('')+'</div></div></div><p style="margin-top:26px"><a href="#inicio" style="color:var(--mut)">← Volver a la web</a></p></div></div>';return}
   el.innerHTML=S.role==='socio'?shell([['inicio','Inicio','home'],['clases','Reservar clase','cal'],['personal','Sesión personal','one'],['mis','Mis reservas','list']],socio()):shell([['inicio','Agenda','cal'],['nueva','Nueva clase','plus'],['socios','Socios','users']],admin())}
 function socio(){
   const mc=myClasses().filter(c=>!isPast(c)),nx=mc[0];
   if(view==='inicio'){const wk=[2,3,2,3,3,1,3,2];
     return'<div class="atop"><div><h1>Hola, Lucía</h1><p>'+(mc.length?'Tienes '+mc.length+' reserva'+(mc.length>1?'s':'')+' en los próximos días.':'Aún no tienes reservas esta semana.')+'</p></div><button class="btn pea" data-v="clases" type="button">Reservar clase</button></div>'+
     '<div class="grid2"><div class="hcard"><svg class="bg" viewBox="0 0 340 340" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<circle cx="170" cy="170" r="'+(18+i*16)+'" fill="none" stroke="#fff" stroke-width="1"/>').join('')+'</svg><span class="k">Tu próxima sesión</span>'+(nx?'<p class="t">'+esc(nx.title)+'</p><span style="position:relative">'+fmtD(nx.date)+' · '+nx.h+'</span><div class="cd"><b>'+until(nx)+'</b><button class="btn sm" style="color:#fff;border-color:rgba(255,255,255,.5)" data-x="anular" data-id="'+nx.id+'">Anular</button></div>':'<p class="t">Nada reservado todavía</p><div class="cd"><button class="btn ink sm" data-v="clases" type="button">Ver clases libres</button></div>')+'</div>'+
-    '<div class="panel"><h3>Tus bonos</h3><div class="rings">'+ring(S.bonoG,10,'#3D5BFF','Grupo')+ring(S.bonoP,4,'#FF9F7A','Personal')+'</div><p class="note" style="text-align:center">Válidos hasta el 31 de enero</p></div></div>'+
+    '<div class="panel"><h3>Tus bonos</h3><div class="rings">'+ring(S.bonoG,8,'#3D5BFF','Funcional y Pilates')+ring(S.bonoP,8,'#FF9F7A','Personal')+'</div><p class="note" style="text-align:center">Bonos de diciembre · se renuevan el 1 de enero</p></div></div>'+
     '<div class="grid2" style="margin-top:16px"><div class="panel"><h3>Sesiones por semana</h3><div class="bars" style="--n:8">'+wk.map((v,i)=>'<div><span class="v">'+v+'</span><span class="bw"><span class="b'+(i===7?' now':'')+'" style="height:'+(v/3*100)+'%"></span></span><span class="l">'+(i===7?'Esta':'S'+(i+1))+'</span></div>').join('')+'</div><p class="note">Historial de ejemplo.</p></div>'+
-    '<div class="panel"><h3>Tu plan</h3><p style="font-family:Archivo;font-stretch:115%;font-weight:800;font-size:24px">Bloque 2 · semana 3 de 6</p><div class="tr"><i style="width:50%"></i></div><p style="color:var(--mut);margin-top:14px">Objetivo: fuerza en tren inferior y espalda sana. Próxima medición el 20 de enero.</p></div></div>'}
+    '<div class="panel"><h3>Tu plan</h3><p style="font-family:Archivo;font-stretch:115%;font-weight:800;font-size:24px">Bloque 2 · semana 3 de 6</p><div class="tr"><i style="width:50%"></i></div><p style="color:var(--mut);margin-top:14px">Objetivo: fuerza en tren inferior y espalda sana. Próxima medición el 20 de enero.</p></div></div><div class="panel" style="margin-top:16px"><div class="pass">'+qr(ME)+'<div><h3>Tu pase de acceso</h3><p style="color:var(--mut)">Enséñalo en recepción o acércalo al lector de la puerta. Se marca tu asistencia automáticamente.</p><p style="margin-top:10px;font-family:Archivo;font-stretch:115%;font-weight:800;font-size:20px">FORJA · '+esc(ME)+' · socia n.º 0042</p></div></div></div>'}
   if(view==='clases')return'<div class="atop"><div><h1>Reservar clase</h1><p>Anulación gratuita hasta 4 horas antes. Te quedan '+S.bonoG+' clases en el bono.</p></div></div><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div><div class="rows">'+(classesOn(aDay).map(classRow).join('')||'<div class="empty">Domingo sin clases.</div>')+'</div>';
-  if(view==='personal'){const sl=personal(aDay);return'<div class="atop"><div><h1>Sesión personal</h1><p>50 minutos con Juanjo. Te quedan '+S.bonoP+' en el bono.</p></div></div><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div><div class="grid2"><div class="panel"><h3>Horas libres, '+fmtD(aDay)+'</h3>'+(sl.length?'<div class="pgrid">'+sl.map(s=>'<button type="button" data-ps="'+s.id+'" aria-pressed="'+(pSel===s.id)+'"'+((s.who&&s.who!==ME)||isPast(s)?' disabled':'')+'>'+s.h+'</button>').join('')+'</div>':'<div class="empty">Sin sesiones personales este día.</div>')+'</div><div class="panel"><h3>Detalles</h3><div class="form"><label for="pobj">Objetivo de la sesión<select id="pobj"><option>Fuerza y técnica</option><option>Pérdida de grasa</option><option>Readaptación de lesión</option><option>Revisión de plan y nutrición</option></select></label><button class="btn pea" id="pBook" type="button"'+(pSel?'':' disabled')+'>'+(pSel?'Confirmar a las '+pSel.split('|')[1]:'Elige una hora')+'</button></div></div></div>'}
+  if(view==='personal'){const sl=personal(aDay);return'<div class="atop"><div><h1>Sesión personal</h1><p>50 minutos con el fundador. Te quedan '+S.bonoP+' en el bono.</p></div></div><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div><div class="grid2"><div class="panel"><h3>Horas libres, '+fmtD(aDay)+'</h3>'+(sl.length?'<div class="pgrid">'+sl.map(s=>'<button type="button" data-ps="'+s.id+'" aria-pressed="'+(pSel===s.id)+'"'+((s.who&&s.who!==ME)||isPast(s)?' disabled':'')+'>'+s.h+'</button>').join('')+'</div>':'<div class="empty">Sin sesiones personales este día.</div>')+'</div><div class="panel"><h3>Detalles</h3><div class="form"><label for="pobj">Objetivo de la sesión<select id="pobj"><option>Fuerza y técnica</option><option>Pérdida de grasa</option><option>Readaptación de lesión</option><option>Revisión de plan y nutrición</option></select></label><button class="btn pea" id="pBook" type="button"'+(pSel?'':' disabled')+'>'+(pSel?'Confirmar a las '+pSel.split('|')[1]:'Elige una hora')+'</button></div></div></div>'}
   return'<div class="atop"><div><h1>Mis reservas</h1><p>Anulación gratuita hasta 4 horas antes.</p></div></div><div class="list">'+(mc.length?mc.map(c=>'<div class="li t-'+c.type+'"><span class="tm">'+c.h+'</span><div class="grow"><b style="display:flex;gap:8px;align-items:center"><i class="dot"></i>'+esc(c.title)+'</b><small style="color:var(--mut)">'+fmtD(c.date)+' · '+until(c)+'</small></div><button class="btn sm" data-x="anular" data-id="'+c.id+'">Anular</button></div>').join(''):'<div class="empty">No tienes reservas.<div style="margin-top:14px"><button class="btn pea sm" data-v="clases" type="button">Reservar clase</button></div></div>')+'</div>'}
 function admin(){
   let tot=0,occ=0,tb=0,tf=0,wl=0;const per=[];
   for(const d of DAYS.slice(0,7)){let dt=0,dc=0;for(const c of classesOn(d)){if(S.cancel[c.id])continue;const n=roster(c).length,cap=TYPES[c.type].cap;tot+=cap;occ+=n;dt+=cap;dc+=n;wl+=(S.wait[c.id]||[]).length;if(d===DAYS[0]){tb+=n;tf+=isPast(c)?0:cap-n}}per.push([d,dt?Math.round(dc/dt*100):0])}
+  const mem=members(),rev=mem.reduce((a,m)=>a+m[4],0);
   const pct=tot?Math.round(occ/tot*100):0,pt=DAYS.slice(0,7).reduce((a,d)=>a+personal(d).filter(s=>s.who).length,0);
-  const head='<div class="atop"><div><h1>Hola, Juanjo</h1><p>'+fmtD(DAYS[0]).replace(/^./,m=>m.toUpperCase())+' · '+tb+' personas reservadas hoy</p></div><button class="btn pea" data-v="nueva" type="button">'+ico('plus')+'Nueva clase</button></div>';
+  const head='<div class="atop"><div><h1>Panel del fundador</h1><p>'+fmtD(DAYS[0]).replace(/^./,m=>m.toUpperCase())+' · '+tb+' personas reservadas hoy</p></div><button class="btn pea" data-v="nueva" type="button">'+ico('plus')+'Nueva clase</button></div>';
   if(view==='inicio'){const cl=classesOn(aDay),ps=personal(aDay);
-    return head+'<div class="grid3"><div class="panel kpi"><b>'+pct+'%</b><span>Ocupación, próximos 7 días · '+occ+' de '+tot+' plazas</span><div class="tr"><i style="width:'+pct+'%"></i></div></div><div class="panel kpi"><b>'+tf+'</b><span>Plazas libres hoy</span></div><div class="panel kpi"><b>'+pt+'</b><span>Sesiones personales, 7 días</span></div><div class="panel kpi"><b>'+wl+'</b><span>En lista de espera</span></div></div>'+
+    return head+'<div class="grid3"><div class="panel kpi"><b>'+pct+'%</b><span>Ocupación, próximos 7 días · '+occ+' de '+tot+' plazas</span><div class="tr"><i style="width:'+pct+'%"></i></div></div><div class="panel kpi"><b>'+tf+'</b><span>Plazas libres hoy</span></div><div class="panel kpi"><b>'+pt+'</b><span>Sesiones personales, 7 días</span></div><div class="panel kpi"><b>'+rev.toLocaleString('es-ES')+' €</b><span>Ingresos del mes · '+mem.length+' socios</span></div><div class="panel kpi"><b>'+wl+'</b><span>En lista de espera</span></div></div>'+
     '<div class="panel" style="margin-top:16px"><h3>Ocupación por día</h3><div class="bars" style="--n:7">'+per.map(([d,v])=>'<div><span class="v">'+v+'%</span><span class="bw"><span class="b'+(d===aDay?' now':'')+'" style="height:'+v+'%"></span></span><span class="l">'+(d===DAYS[0]?'Hoy':DN[pd(d).getDay()])+'</span></div>').join('')+'</div></div>'+
     '<h3 style="margin:30px 0 14px">Agenda</h3><div class="sbar"><div class="days">'+dayBtns(aDay,'data-ad')+'</div></div>'+(cl.length?cl.map(c=>{const R=roster(c),cap=TYPES[c.type].cap,off=S.cancel[c.id],w=S.wait[c.id]||[],att=S.att[c.id]||[];
       return'<div class="aslot t-'+c.type+'"><div class="top"><span class="tm">'+c.h+'</span><div class="grow"><b style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><i class="dot"></i>'+esc(c.title)+(off?' <span class="badge r">Cancelada</span>':'')+'</b><small style="color:var(--mut)">'+R.length+' de '+cap+' plazas · '+att.length+' presentes'+(w.length?' · '+w.length+' en espera':'')+'</small></div><div style="width:150px">'+segs(R.length,cap,c.type)+'</div><button class="btn sm" data-x="'+(off?'reactivar':'cancelar')+'" data-id="'+c.id+'">'+(off?'Reactivar':'Cancelar')+'</button></div>'+(R.length&&!off?'<div class="roster">'+R.map(n=>'<label><input type="checkbox" data-att="'+c.id+'" value="'+esc(n)+'"'+(att.includes(n)?' checked':'')+'>'+esc(n)+'</label>').join('')+'</div>':'')+'</div>'}).join(''):'<div class="empty">Domingo: sin clases.</div>')+
     (ps.length?'<h3 style="margin:26px 0 12px">Sesiones personales</h3><div class="list">'+ps.map(s=>'<div class="li"><span class="tm">'+s.h+'</span><div class="grow">'+(s.who?'<b>'+esc(s.who)+'</b>':'<span style="color:var(--mut)">Hueco libre</span>')+'</div>'+(s.who?'<span class="badge">Confirmada</span>':'')+'</div>').join('')+'</div>':'')+'<p class="note">Datos de ejemplo.</p>'}
   if(view==='nueva')return head+'<div class="panel" style="max-width:600px"><h3>Publicar una clase</h3><form class="form" id="fNew"><label for="nT">Tipo<select id="nT"><option value="fuerza">Fuerza en grupo · máx. 8</option><option value="pilates">Pilates · máx. 8</option></select></label><label for="nD">Día<select id="nD">'+DAYS.map(d=>'<option value="'+d+'">'+fmtD(d)+'</option>').join('')+'</select></label><label for="nH">Hora<input id="nH" type="time" value="17:00" required></label><label for="nN">Nombre visible<input id="nN" type="text" value="Fuerza · técnica de sentadilla" maxlength="60" required></label><button class="btn pea" type="submit">Publicar clase</button></form></div>';
-  const list=NAMES.concat([ME]).filter(n=>n.toLowerCase().includes(q.toLowerCase())).map(n=>{const r=rnd(hash(n));return[n,['Fuerza 2 días','Fuerza 3 días','Pilates 2 días','Fuerza + Pilates','Bono personal'][Math.floor(r()*5)],n===ME?S.bonoG:Math.floor(r()*10),Math.floor(r()*9)+1]});
-  return head+'<div class="panel"><div class="form" style="max-width:380px;margin-bottom:14px"><label for="qS">Buscar socio<input id="qS" type="search" value="'+esc(q)+'" placeholder="Nombre"></label></div><div class="scroll"><table class="stack"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Sesiones en bono</th><th class="num">Última visita</th></tr></thead><tbody>'+list.map(([n,p,s,v])=>'<tr><td data-l="Socio"><b>'+esc(n)+'</b></td><td data-l="Plan">'+p+'</td><td class="num" data-l="Bono">'+(s<2?'<span class="badge r">'+s+'</span>':s)+'</td><td class="num" data-l="Última visita">hace '+v+' día'+(v>1?'s':'')+'</td></tr>').join('')+'</tbody></table></div><p class="note">Socios de ejemplo.</p></div>'}
+  const list=members().filter(m=>m[0].toLowerCase().includes(q.toLowerCase()));
+  return head+'<div class="panel"><div class="form" style="max-width:380px;margin-bottom:14px"><label for="qS">Buscar socio<input id="qS" type="search" value="'+esc(q)+'" placeholder="Nombre"></label></div><div class="scroll"><table class="stack"><thead><tr><th>Socio</th><th>Plan</th><th class="num">Sesiones en bono</th><th class="num">Última visita</th><th class="num">Cuota</th></tr></thead><tbody>'+list.map(([n,p,s,v,e])=>'<tr><td data-l="Socio"><b>'+esc(n)+'</b></td><td data-l="Plan">'+p+'</td><td class="num" data-l="Bono">'+(s<2?'<span class="badge r">'+s+'</span>':s)+'</td><td class="num" data-l="Última visita">hace '+v+' día'+(v>1?'s':'')+'</td><td class="num" data-l="Cuota">'+e+' €</td></tr>').join('')+'</tbody></table></div><p class="note">Socios de ejemplo.</p></div>'}
+function members(){return NAMES.concat([ME]).map(n=>{const r=rnd(hash(n));const pl=n===ME?PLANS[3]:PLANS[Math.floor(r()*PLANS.length)];return[n,pl[0],n===ME?S.bonoG:Math.floor(r()*9),Math.floor(r()*9)+1,pl[1]]})}
 const findC=id=>{const d=id.split('|')[0];return classesOn(d).concat(personal(d)).find(c=>c.id===id)};
 function act(x,id){const c=findC(id);if(!c)return;const R=roster(c).slice();
   if(x==='reservar'){if(S.bonoG<=0){toast('Tu bono de grupo está agotado');return}R.push(ME);S.roster[id]=R;S.bonoG--;toast('Reservado: '+c.title+', '+c.h)}
@@ -608,21 +656,30 @@ function act(x,id){const c=findC(id);if(!c)return;const R=roster(c).slice();
   save();renderAll()}
 const area=$('#area');
 area.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.role){S.role=t.dataset.role;view='inicio';aDay=DAYS[0];save();renderAll();scrollTo(0,0);return}
+  if(t.dataset.demo){const d=DEMO.find(x=>x.e===t.dataset.demo);$('#lE').value=d.e;$('#lP').value='forja';setTimeout(()=>login(d.role),250);return}
+  if(t.id==='bTour'){S.tour=1;save();renderArea();return}
+  if(t.id==='bSwitch'){login(S.role==='admin'?'socio':'admin');toast(S.role==='admin'?'Vista de administración':'Vista de socia');return}
   if(t.dataset.v){view=t.dataset.v;pSel=null;renderArea();scrollTo(0,0);return}
   if(t.dataset.ad){aDay=t.dataset.ad;pSel=null;renderArea();return}
   if(t.dataset.ps){pSel=t.dataset.ps;renderArea();return}
   if(t.id==='pBook'&&pSel){const s=findC(pSel);if(S.bonoP<=0){toast('Tu bono personal está agotado');return}S.roster[pSel]=[ME];S.bonoP--;save();toast('Sesión personal confirmada: '+fmtD(s.date)+', '+s.h);pSel=null;view='mis';renderAll();return}
   if(t.id==='bOut'){S.role=null;save();renderArea();return}
-  if(t.id==='bReset'){const r=S.role;S=fresh();S.role=r;save();view='inicio';aDay=DAYS[0];renderAll();toast('Demostración reiniciada');return}
+  if(t.id==='bReset'){const r=S.role;S=fresh();S.role=r;S.tour=1;save();view='inicio';aDay=DAYS[0];renderAll();toast('Demostración reiniciada');return}
   if(t.dataset.x)act(t.dataset.x,t.dataset.id)});
 area.addEventListener('change',e=>{const i=e.target;if(i.dataset.att){const a=S.att[i.dataset.att]||[];S.att[i.dataset.att]=i.checked?a.concat(i.value):a.filter(n=>n!==i.value);save();renderArea()}});
 area.addEventListener('input',e=>{if(e.target.id==='qS'){q=e.target.value;renderArea();const i=$('#qS');i.focus();i.setSelectionRange(q.length,q.length)}});
-area.addEventListener('submit',e=>{if(e.target.id!=='fNew')return;e.preventDefault();const h=$('#nH').value,d=$('#nD').value,t=$('#nT').value,n=$('#nN').value.trim()||TYPES[t].n;if(!h)return;S.extra.push({id:d+'|'+h+'|X'+Date.now(),date:d,h,type:t,title:n,extra:1});save();aDay=d;view='inicio';toast('Clase publicada: '+fmtD(d)+', '+h);renderAll()});
+area.addEventListener('submit',e=>{if(e.target.id==='fLogin'){e.preventDefault();const em=$('#lE').value.trim().toLowerCase(),pw=$('#lP').value;const d=DEMO.find(x=>x.e===em);if(d&&pw==='forja')login(d.role);else $('#lErr').textContent='Correo o contraseña incorrectos. Usa uno de los accesos de demostración.';return}
+  if(e.target.id!=='fNew')return;e.preventDefault();const h=$('#nH').value,d=$('#nD').value,t=$('#nT').value,n=$('#nN').value.trim()||TYPES[t].n;if(!h)return;S.extra.push({id:d+'|'+h+'|X'+Date.now(),date:d,h,type:t,title:n,extra:1});save();aDay=d;view='inicio';toast('Clase publicada: '+fmtD(d)+', '+h);renderAll()});
 
 function renderAll(){renderNext();renderPublic();if(!area.hidden)renderArea()}
-function route(){const a=location.hash==='#mi-area';area.hidden=!a;$('#site').hidden=a;if(a){renderArea();scrollTo(0,0)}else{fit();topo(last/1000);drawProf()}}
+function route(){if(location.hash==='#demo'&&S.role!=='admin'){S.role='admin';view='inicio';save()}const a=location.hash==='#mi-area'||location.hash==='#demo';area.hidden=!a;$('#site').hidden=a;if(a){renderArea();scrollTo(0,0)}else{fit();topo(last/1000);drawProf()}}
 addEventListener('hashchange',route);
+/* effects */
+(function(){const it=$('#intro');let seen=false;try{seen=sessionStorage.getItem('forja_intro')}catch(e){}if(seen||RM||location.hash){it.remove()}else{try{sessionStorage.setItem('forja_intro','1')}catch(e){}setTimeout(()=>it.remove(),2300)}
+  const h=$('.hero h1');let d=seen||RM||location.hash?0:1.6;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const sp=document.createElement('span');sp.className='w';sp.style.setProperty('--d',d.toFixed(2)+'s');d+=.07;sp.textContent=w;f.append(sp)});c.replaceWith(f)}else walk(c)})};if(!RM)walk(h);
+  const gw=$('#glow');addEventListener('pointermove',e=>{gw.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'},{passive:true});
+  const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);const el=en.target,to=+el.dataset.to;if(RM)return;const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
+})();
 renderAll();route();
 }
 </script>
